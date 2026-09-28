@@ -6,41 +6,111 @@ Here defined, the design decisions made while in development, following the OOP 
 3. [Business Rules](#business-rules)
 4. [Style Decisions](#style-decisions)
 
-## Functional Requiriments
- - System must calculate raw-damage, buff, debuff, speed of attacker on attack;
- - System must calculate attacker-damage, buff, debuff, evasion, defense, speed of attacked on attack;
- - System must save game in safe-spots(checkpoints) to a json file;
- - System must implement a pause menu;
+This document outlines the functional requirements, non-functional requirements, and business rules for the game. It is intended to serve as a reference for design, development, and UML modeling.
 
 ---
 
-## Non-Functional Requiriments
- - System must be developed in C++26(latest as of 28/09/2026);
- - Animation frame/tick rate must be 24FPS;
- - Update-Rate linked to movement;
- - uint8_t for tiles (256 possible tiles);
- - json save file;
+## Functional Requirements
 
+Functional requirements describe what the system must do—the features and behaviors visible to the player.
+
+### Core Gameplay & Dungeon
+
+| ID     | Requirement                                                                                             |
+|--------|---------------------------------------------------------------------------------------------------------|
+| FR-01  | The game shall be a 2D top‑down dungeon crawler set in a **almost** infinite dungeon.                   |
+| FR-02  | The player shall explore each floor sequentially; the exit must be found before proceeding to the next. |
+| FR-03  | The game shall implement a fog‑of‑war system where visibility expands only when torches are lit or mapping skills are used. |
+| FR-04  | Each floor may contain traps that trigger effects (damage, status, teleport) when stepped on.           |
+| FR-05  | Each floor may contain puzzles that block progression until solved.                                     |
+| FR-06  | The game shall provide a mapping feature (manual or automatic) to help navigate explored areas.         |
+
+### Character System
+
+| ID     | Requirement                                                                                             |
+|--------|---------------------------------------------------------------------------------------------------------|
+| FR-07  | Players shall create characters by selecting one of 3 races and one of 9 initial job classes.           |
+| FR-08  | Characters may change their job class; upon changing, inheritable skills from the previous class are permanently retained. |
+| FR-09  | Skills shall be categorized as either Class Skills (lost on class change) or Inherited Skills (permanent). |
+| FR-10  | A character’s effective stats shall be the sum of base racial stats and current job class bonuses.      |
+| FR-11  | The player shall manage a party of multiple characters, with the ability to add or remove members at the Adventurers' Guild or designated save points. |
+
+### Combat System
+
+| ID     | Requirement                                                                                             |
+|--------|---------------------------------------------------------------------------------------------------------|
+| FR-12  | Combat shall be turn‑based and presented in a side‑view layout.                                         |
+| FR-13  | Turn order shall be determined by the speed/agility stat of all participants.                           |
+| FR-14  | Characters may use any skill they possess (inherited or from the active class) if they have sufficient MP/SP. |
+| FR-15  | A battle ends when all enemies are defeated or all party members are incapacitated.                     |
+
+### Difficulty & Quality of Life
+
+| ID     | Requirement                                                                                             |
+|--------|---------------------------------------------------------------------------------------------------------|
+| FR-16  | The game shall offer two difficulty modes: “Retro” (classic challenge) and “Modern” (doubled EXP, reduced encounter rate). |
+| FR-17  | The game shall include adjustable battle speed.                                                         |
+| FR-18  | The game shall not include permadeath; fallen characters can be revived.                                |
+| FR-19  | The game shall support cloud saves on platforms that provide them.                                      |
+
+---
+
+## Non‑Functional Requirements
+
+Non‑functional requirements define quality attributes, constraints, and performance targets.
+
+### Performance & Technical
+
+| ID      | Requirement                                                                                             |
+|---------|---------------------------------------------------------------------------------------------------------|
+| NFR-01  | The game shall run on Nintendo Switch, PlayStation 5, Xbox Series X|S, and PC (Steam).                 |
+| NFR-02  | The game shall target 60 fps or higher on Xbox Series X|S.                                              |
+| NFR-03  | The game shall support DualSense controller features on PS5 (e.g., haptic feedback).                    |
+| NFR-04  | The game shall support touchscreen controls on Nintendo Switch.                                         |
+| NFR-05  | The game shall be verified to run on Steam Deck.                                                        |
+| NFR-06  | The game’s file size shall be small (approx. 464 MB on Switch) to allow for quick downloads.            |
+
+### Usability & Accessibility
+
+| ID      | Requirement                                                                                             |
+|---------|---------------------------------------------------------------------------------------------------------|
+| NFR-07  | The game shall be localized into 7 languages: Japanese, English, French, German, Simplified Chinese, Traditional Chinese, and Korean. |
+| NFR-08  | The average playtime shall be between 10 and 20 hours, with the main story taking around 8.5 hours.     |
+| NFR-09  | The save system shall prevent data corruption when keys are pressed rapidly during loading.             |
+| NFR-10  | The game shall support cloud saves where platform services allow.                                       |
+
+### Reliability & Maintainability
+
+| ID      | Requirement                                                                                             |
+|---------|---------------------------------------------------------------------------------------------------------|
+| NFR-11  | The developer shall provide post‑launch patches to fix translation issues, screen corruption, and skill/item bugs. |
+| NFR-12  | The game shall maintain a stable frame rate and avoid crashes during extended play sessions.            |
 
 ---
 
 ## Business Rules
- - Must be saveable;
- - 5 saves;
- - Player has 3 Lives;
- - Items have weight;
- - Initial inventory of 10 items;
- - initial currency of 2 gold;
- - Max balance of 256 gold (uint8);
- - 1 silver = 10 copper coins;
- - 1 gold = 100 silver coins;
- - Individual armor slots;
- - Left/Right hand slots;
- - 3 Amulet slots;
- - Action Dependant;
- - Player has luck?
- - De/Buff must have duration from 1 to 5 turns;
- - Attackers have base speed stat;
+
+Business rules are domain constraints and policies that govern the game’s logic. They are essential for UML class modeling.
+
+| ID     | Rule                                                                                                    | Category               |
+|--------|---------------------------------------------------------------------------------------------------------|------------------------|
+| BR-01  | A player character must be created by selecting exactly one Race (from 3) and one initial JobClass (from 9) at the Adventurers' Guild. | Character Creation     |
+| BR-02  | A character may change their JobClass at any time (subject to stat requirements). Upon changing, all previously learned skills marked as inheritable are permanently retained. | Character Progression  |
+| BR-03  | Skills are of two types: Class Skills (locked to a specific JobClass and lost upon changing away) and Inherited Skills (permanently carried by the character). | Character Progression  |
+| BR-04  | A character’s effective stats are the sum of their base racial stats plus stat bonuses granted by their current JobClass. | Character Stats        |
+| BR-05  | Combat is turn‑based and resolved in a side‑view battle screen. Turn order is determined by the speed stat of all participants. | Combat                 |
+| BR-06  | A character may use any skill they currently possess (inherited or from the active class) if they have sufficient MP/SP. | Combat                 |
+| BR-07  | A battle ends when all enemies are defeated or all party members are incapacitated.                     | Combat                 |
+| BR-08  | The dungeon consists of 10 sequential floors. A floor must be explored and its exit located before the party can proceed to the next. | Dungeon Exploration    |
+| BR-09  | Visibility on a floor is governed by a fog‑of‑war system. The visible area expands only when the player lights torches or uses a Mapping/Torch skill. | Dungeon Exploration    |
+| BR-10  | Each floor may contain traps and puzzles. Traps trigger effects (damage, status ailments, teleportation) when stepped on; puzzles block progression until solved. | Dungeon Exploration    |
+| BR-11  | The player controls a party of multiple characters. Characters can be added or removed from the active party at the Guild or at designated save points. | Party Management       |
+| BR-12  | Some story characters (e.g., Max, Nene) have fixed origins/races but their JobClass can be freely changed like any created character. | Party Management       |
+| BR-13  | Items are consumable or equipment. Consumables are depleted on use; equipment modifies character stats while equipped. | Item & Economy         |
+| BR-14  | Currency (Gold) is earned from battles and treasure. It is spent at shops and the Guild (for revival, curse removal, class changes, etc.). | Item & Economy         |
+| BR-15  | The game state (party composition, character stats, skills, dungeon mapping data, inventory, gold) must be persistable and loadable via cloud saves on supported platforms. | Save & Persistence     |
+
+---
 
 ## Style Decisions
  - 8bit pre globalization feel
