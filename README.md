@@ -20,8 +20,10 @@
 The project was made with CMake, as it proves as an effective sollution to building in different operational systems
 
 ```bash
+    cmake --fresh -S . -B build
     cmake --build build
 ```
+
 
 
 # How to Play
