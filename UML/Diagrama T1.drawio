@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Diagrama de Classes - JRPG" id="jrpg-class-diagram">
-    <mxGraphModel dx="3271" dy="1597" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1277" dy="507" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -25,7 +25,7 @@
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-7" parent="KSEIyIRqYSgd1vT8O3RK-5" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="270" y="124" as="geometry" />
         </mxCell>
-        <mxCell id="KSEIyIRqYSgd1vT8O3RK-8" parent="KSEIyIRqYSgd1vT8O3RK-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ update(dt: float): void&lt;br&gt;+ changeMap(id_map: String): void&lt;br&gt;+ startBattle(enemies: List&amp;lt;NPC&amp;gt;): void&lt;br&gt;+ endBattle(): void" vertex="1">
+        <mxCell id="KSEIyIRqYSgd1vT8O3RK-8" parent="KSEIyIRqYSgd1vT8O3RK-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ update(dt: float): void&lt;br&gt;+ changeMap(id_map: unsigned int): void&lt;br&gt;+ startBattle(enemies: List&amp;lt;NPC&amp;gt;): void&lt;br&gt;+ endBattle(): void" vertex="1">
           <mxGeometry height="80" width="270" y="132" as="geometry" />
         </mxCell>
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-9" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;GameState" vertex="1">
@@ -293,7 +293,7 @@
           <mxGeometry height="26" width="170" y="86" as="geometry" />
         </mxCell>
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-97" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="GameMap" vertex="1">
-          <mxGeometry height="230" width="190" x="269.35312863018135" y="491.74351037066936" as="geometry" />
+          <mxGeometry height="210" width="190" x="269.35312863018135" y="491.74351037066936" as="geometry" />
         </mxCell>
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-98" parent="KSEIyIRqYSgd1vT8O3RK-97" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- id_map: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;unsigned int&lt;br&gt;- name: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;String&lt;br&gt;- level: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;unsigned int&lt;br&gt;- layout: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Layout&lt;br&gt;- npcs: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;List&amp;lt;NPC&amp;gt;&lt;br&gt;- floorItems: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;List&amp;lt;Item&amp;gt;&lt;br&gt;- flags: &lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Map&amp;lt;String, bool&amp;gt;" vertex="1">
           <mxGeometry height="134" width="190" y="26" as="geometry" />
@@ -301,8 +301,8 @@
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-99" parent="KSEIyIRqYSgd1vT8O3RK-97" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="190" y="160" as="geometry" />
         </mxCell>
-        <mxCell id="KSEIyIRqYSgd1vT8O3RK-100" parent="KSEIyIRqYSgd1vT8O3RK-97" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ addNPC(NPC): void&lt;br&gt;+ removeNPC(NPC): void&lt;br&gt;+ gets e sets" vertex="1">
-          <mxGeometry height="62" width="190" y="168" as="geometry" />
+        <mxCell id="KSEIyIRqYSgd1vT8O3RK-100" parent="KSEIyIRqYSgd1vT8O3RK-97" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ addNPC(NPC): void&lt;br&gt;+ removeNPC(NPC): void&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="190" y="168" as="geometry" />
         </mxCell>
         <mxCell id="KSEIyIRqYSgd1vT8O3RK-101" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Layout" vertex="1">
           <mxGeometry height="86" width="260" x="-39.646871369818655" y="675.7435103706694" as="geometry" />
