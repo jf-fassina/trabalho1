@@ -18,10 +18,11 @@ enum GameState{
 class Game {
 private:
   Player player;
-  GameMap currentMap;
+  GameMap current_map;
+  GameMap base_map;
   Progress progress;
   Battle battle;
-  GameState gameState;
+  GameState game_state;
 
 public:
   void update(float dt);
