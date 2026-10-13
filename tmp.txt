@@ -1,0 +1,67 @@
+Núcleo (6)
+- Main, 
+- Game, 
+- Progress, 
+- Renderer, 
+- Loader, 
+- Battle
+
+Mundo (13)
+- GameMap, 
+- Layout, 
+- Area, 
+- Room, 
+- Tile, 
+- RoomType (abstrata), 
+- Safe (abstrata), 
+- Unsafe (abstrata), 
+- Checkpoint, 
+- Shop, 
+- Hidden, 
+- Normal, 
+- Boss
+
+Personagens e combate (13)
+- Character (abstrata), 
+- Player, 
+- NPC, 
+- Position, 
+- Race, 
+- CharClass, 
+- Multiplier, 
+- StatusTable, 
+- SkillSet, 
+- Skill, 
+- MoveSet, 
+- Attack, 
+- Defend
+
+Itens (4)
+- Item, 
+- ItemStack, 
+- Bag, 
+- LootTable
+
+Enumerações (4)
+- GameState, 
+- NPCType, 
+- Rarity, 
+- EquipSlot
+
+Persistência (16)
+- SaveManager, 
+- SaveMapper, 
+- Serializer (interface), 
+- JsonSerializer, 
+- BinarySerializer, 
+- SlotInfo, 
+- SaveData, 
+- ProgressSave, 
+- MapSave, 
+- PlayerSave, 
+- MoveSetSave, 
+- PositionSave, 
+- NPCSave, 
+- StatusTableSave, 
+BagSave, 
+ItemSave
