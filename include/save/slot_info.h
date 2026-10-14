@@ -7,7 +7,7 @@ private:
   std::string path;
   std::string timestamp;
   std::string player_name;
-  std::string current_map;
+  unsigned int current_map;
   unsigned int lvl;
 };
 #endif
