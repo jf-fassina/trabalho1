@@ -1,9 +1,11 @@
 #ifndef _SERIALIZER_JSON_H
 #define _SERIALIZER_JSON_H
 
-class JsonSerializer {
+#include <save/serializer.h>
+
+class JsonSerializer : public Serializer {
 public:
-  virtual void serialize(SaveData data, std::string path) = 0;
-  virtual SaveData deserialize(std::string path) = 0;
+  void serialize(SaveData data, std::string path) override;
+  SaveData deserialize(std::string path) override;
 };
 #endif

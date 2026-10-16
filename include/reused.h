@@ -11,10 +11,13 @@
 // includes
 //
 
+#include <cmath>
+#include <cstdint>
 #include <iostream>
-#include <math.h>
+#include <map>
+#include <memory>
+#include <string>
 #include <vector>
-#include <string.h>
 
 //
 // consts

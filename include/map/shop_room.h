@@ -1,11 +1,17 @@
 #ifndef _ROOM_SHOP_H
 #define _ROOM_SHOP_H
 
-class ShopRoom {
+#include <character/player.h>
+#include <item/item.h>
+#include <map/safe_room.h>
+#include <reused.h>
+
+class ShopRoom : public SafeRoom {
 private:
   std::vector<Item> stock;
 
 public:
+  void onEnter(Game& game) override;
   bool buy(Player player, Item item);
   bool sell(Player player, Item item);
 };

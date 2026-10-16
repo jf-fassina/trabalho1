@@ -1,11 +1,16 @@
 #ifndef _ROOM_NORMAL_H
 #define _ROOM_NORMAL_H
 
-class NormalRoom {
+#include <character/npc.h>
+#include <map/unsafe_room.h>
+#include <reused.h>
+
+class NormalRoom : public UnsafeRoom {
 private:
   std::vector<NPC> enemy_pool;
 
 public:
+  void onEnter(Game& game) override;
   std::vector<NPC> spawnEnemies();
 };
 #endif

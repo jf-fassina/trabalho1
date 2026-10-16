@@ -1,8 +1,15 @@
 #ifndef _CHARACTER_H
 #define _CHARACTER_H
 
+#include <character/char_class.h>
+#include <character/move_set.h>
+#include <character/race.h>
+#include <character/status_table.h>
+#include <reused.h>
+
+// Abstract: pure virtual destructor (defined in character.cpp).
 class Character {
-private:
+protected:
   std::string name;
   bool sex;
   Race race;
@@ -16,7 +23,7 @@ public:
   void takeDmg(unsigned int amount);
   void heal(unsigned int amount);
   Character();
-  ~Character();
-}
+  virtual ~Character() = 0;
+};
 
 #endif

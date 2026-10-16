@@ -1,6 +1,12 @@
 #ifndef _PLAYER_SAVE_H
 #define _PLAYER_SAVE_H
 
+#include <reused.h>
+#include <save/bag_save.h>
+#include <save/moveset_save.h>
+#include <save/position_save.h>
+#include <save/status_table_save.h>
+
 class PlayerSave {
 public:
   std::string name;

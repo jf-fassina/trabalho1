@@ -1,12 +1,20 @@
 #ifndef _ROOM_TYPE_H
 #define _ROOM_TYPE_H
 
+#include <reused.h>
+
+// Game includes GameMap -> Layout -> Area -> Room -> RoomType: only forward
+// declare it here. The .cpp files include <game/game.h>.
+class Game;
+
+// Abstract
 class RoomType {
-private:
-  virtual std::string name;
+protected:
+  std::string name;
 
 public:
-  virtual void onEnter(Game game);
+  virtual ~RoomType() = default;
+  virtual void onEnter(Game& game) = 0;
 };
 
 #endif

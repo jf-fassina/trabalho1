@@ -1,5 +1,7 @@
-#ifndef _PROGRESS_SAVE
-#define _PROGRESS_SAVE
+#ifndef _PROGRESS_SAVE_H
+#define _PROGRESS_SAVE_H
+
+#include <reused.h>
 
 class ProgressSave {
 public:

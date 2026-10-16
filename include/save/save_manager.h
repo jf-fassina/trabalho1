@@ -1,10 +1,16 @@
 #ifndef _SAVE_MANAGER_H
 #define _SAVE_MANAGER_H
 
+#include <game/game.h>
+#include <reused.h>
+#include <save/save_mapper.h>
+#include <save/serializer.h>
+#include <save/slot_info.h>
+
 class SaveManager {
 private:
   std::string directory;
-  Serializer serializer;
+  std::shared_ptr<Serializer> serializer; // Json or Binary
   SaveMapper save_mapper;
 
 public:

@@ -1,9 +1,12 @@
 #ifndef _ROOM_SAFE_H
 #define _ROOM_SAFE_H
 
-class SafeRoom {
+#include <map/room_type.h>
+
+// Abstract
+class SafeRoom : public RoomType {
 public:
-  virtual void onEnter(Game game);
+  void onEnter(Game& game) override = 0;
 };
 
 #endif

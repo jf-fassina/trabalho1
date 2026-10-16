@@ -1,7 +1,9 @@
-#ifndef _MOVESET_SAVE_H
-#define _MOVESET_SAVE_H
+#ifndef _MOVE_SET_SAVE_H
+#define _MOVE_SET_SAVE_H
 
-class MovesetSave {
+#include <reused.h>
+
+class MoveSetSave {
 public:
   std::vector<unsigned int> id_atks;
   std::vector<unsigned int> id_defs;

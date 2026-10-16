@@ -1,8 +1,13 @@
-#ifndef _ROOM_CHECKPOINT_
-#define _ROOM_CHECKPOINT_
+#ifndef _ROOM_CHECKPOINT_H
+#define _ROOM_CHECKPOINT_H
 
-classe CheckPointRoom {
+#include <character/player.h>
+#include <map/safe_room.h>
+
+class CheckPointRoom : public SafeRoom {
 public:
+  void onEnter(Game& game) override;
   void restore(Player player);
   void save(Player player);
-}
+};
+#endif

@@ -1,6 +1,13 @@
 #ifndef _LOADER_H
 #define _LOADER_H
 
+#include <character/char_class.h>
+#include <character/npc.h>
+#include <character/race.h>
+#include <item/item.h>
+#include <map/game_map.h>
+#include <reused.h>
+
 class Loader {
 private:
   std::string data_path;

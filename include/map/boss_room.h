@@ -1,9 +1,15 @@
 #ifndef _ROOM_BOSS_H
 #define _ROOM_BOSS_H
 
-class BossRoom {
+#include <character/npc.h>
+#include <map/unsafe_room.h>
+
+class BossRoom : public UnsafeRoom {
 private:
   NPC boss;
   bool defeated;
+
+public:
+  void onEnter(Game& game) override;
 };
 #endif

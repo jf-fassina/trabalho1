@@ -1,8 +1,11 @@
 #ifndef _SERIALIZER_BINARY_H
 #define _SERIALIZER_BINARY_H
-class BinarySerializer {
+
+#include <save/serializer.h>
+
+class BinarySerializer : public Serializer {
 public:
-  virtual void serialize(SaveData data, std::string path) = 0;
-  virtual SaveData deserialize(std::string path) = 0;
+  void serialize(SaveData data, std::string path) override;
+  SaveData deserialize(std::string path) override;
 };
 #endif

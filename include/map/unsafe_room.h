@@ -1,12 +1,15 @@
 #ifndef _ROOM_UNSAFE_H
 #define _ROOM_UNSAFE_H
 
-class UnsafeRoom {
-private:
-  virtual float encounter_rate;
+#include <map/room_type.h>
+
+// Abstract
+class UnsafeRoom : public RoomType {
+protected:
+  float encounter_rate;
 
 public:
   virtual bool rollEncounter();
-  virtual void onEnter(Game game);
-}
+  void onEnter(Game& game) override = 0;
+};
 #endif

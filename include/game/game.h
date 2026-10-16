@@ -1,19 +1,14 @@
 #ifndef _GAME_H
 #define _GAME_H
 
+#include <character/npc.h>
+#include <character/player.h>
+#include <game/battle.h>
+#include <game/progress.h>
+#include <map/game_map.h>
 #include <reused.h>
-#include <player.h>
-#include <game_map.h>
-#include <progress.h>
-#include <battle.h>
-#include <npc.h>
 
-enum GameState{
-  EXPLORING,
-  BATTLE,
-  MENU,
-  DIALOGUE
-}
+enum GameState { EXPLORING, BATTLE, MENU, DIALOGUE };
 
 class Game {
 private:

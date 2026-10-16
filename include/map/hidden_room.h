@@ -1,11 +1,14 @@
 #ifndef _ROOM_HIDDEN_H
 #define _ROOM_HIDDEN_H
 
-class HiddenRoom {
+#include <map/unsafe_room.h>
+
+class HiddenRoom : public UnsafeRoom {
 private:
   bool discovered;
 
 public:
+  void onEnter(Game& game) override;
   void reveal();
 };
 #endif

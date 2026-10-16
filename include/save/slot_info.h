@@ -1,8 +1,10 @@
 #ifndef _SLOT_INFO_H
 #define _SLOT_INFO_H
 
+#include <reused.h>
+
 class SlotInfo {
-private:
+public:
   unsigned int id;
   std::string path;
   std::string timestamp;
