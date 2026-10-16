@@ -13,8 +13,7 @@ enum GameState { EXPLORING, BATTLE, MENU, DIALOGUE };
 class Game {
 private:
   Player player;
-  GameMap current_map;
-  GameMap base_map;
+  GameMap current_map, base_map;
   Progress progress;
   Battle battle;
   GameState game_state;

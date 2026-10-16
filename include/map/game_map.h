@@ -8,9 +8,8 @@
 
 class GameMap {
 private:
-  unsigned int id_map;
+  unsigned int id_map, lvl;
   std::string name;
-  unsigned int lvl;
   Layout layout;
   std::vector<NPC> npcs;
   std::vector<Item> floor_items;
@@ -19,6 +18,5 @@ private:
 public:
   void addNPC(NPC npc);
   void rmNPC(NPC npc);
-  // gets/sets caso necessitar
 };
 #endif

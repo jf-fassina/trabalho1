@@ -5,7 +5,6 @@
 
 class MoveSetSave {
 public:
-  std::vector<unsigned int> id_atks;
-  std::vector<unsigned int> id_defs;
+  std::vector<unsigned int> id_atks, id_defs;
 };
 #endif

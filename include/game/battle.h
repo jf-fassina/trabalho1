@@ -12,7 +12,7 @@ class Battle {
 private:
   Player player;
   std::vector<NPC> enemies;
-  std::vector<Character*> turn_order; // non-owning: points into player/enemies
+  std::vector<Character*> turn_order;
   unsigned int current_turn;
 
 public:

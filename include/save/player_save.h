@@ -11,12 +11,7 @@ class PlayerSave {
 public:
   std::string name;
   bool sex;
-  unsigned int id_race;
-  unsigned int id_class;
-  unsigned int lvl;
-  unsigned int xp;
-  unsigned int hp;
-  unsigned int mp;
+  unsigned int id_race, id_class, lvl, xp, hp, mp;
   StatusTableSave base_status;
   BagSave bag;
   std::vector<unsigned int> id_skills;

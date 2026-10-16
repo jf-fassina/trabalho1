@@ -3,8 +3,7 @@
 
 class Position {
 private:
-  float x;
-  float y;
+  float x, y;
   unsigned int id_map;
 };
 #endif

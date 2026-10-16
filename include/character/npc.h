@@ -11,14 +11,11 @@ enum NPCType { FRIENDLY, MERCHANT, ENEMY, BOSS };
 
 class NPC : public Character {
 private:
-  unsigned int id_npc;
+  unsigned int id_npc, xp_reward, lvl;
   NPCType type;
-  bool interactable;
-  bool alive;
-  unsigned int xpReward;
+  bool interactable, alive;
   LootTable loot_table;
   Position position;
-  unsigned int lvl;
 
 public:
   void interact(Player player);

@@ -7,11 +7,10 @@
 
 class NPCSave {
 public:
-  unsigned int id_npc;
+  unsigned int id_npc, id_loot_table;
   std::string type;
   PositionSave position;
   StatusTableSave baseStatus;
   bool alive;
-  unsigned int id_loot_table;
 };
 #endif

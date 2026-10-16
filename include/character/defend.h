@@ -8,11 +8,8 @@ class Character;
 
 class Defend {
 private:
-  unsigned int id_def;
+  unsigned int id_def, deduction, duration, mp_cost;
   std::string name;
-  unsigned int deduction;
-  unsigned int duration;
-  unsigned int mp_cost;
 
 public:
   void execute(Character& user);

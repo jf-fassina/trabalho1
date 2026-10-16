@@ -9,8 +9,7 @@
 class Race {
 private:
   unsigned int id_race;
-  std::string name;
-  std::string desc;
+  std::string name, desc;
   Multiplier mult;
   SkillSet skills;
 

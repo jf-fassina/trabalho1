@@ -6,9 +6,8 @@
 
 class Area {
 private:
-  unsigned int id_area;
+  unsigned int id_area, toughness;
   std::string name;
-  unsigned int toughness;
   std::vector<Room> rooms;
 
 public:

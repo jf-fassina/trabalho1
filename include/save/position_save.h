@@ -5,8 +5,7 @@
 
 class PositionSave {
 public:
-  float x;
-  float y;
+  float x, y;
   std::string id_map;
 };
 #endif

@@ -5,11 +5,7 @@
 
 class SlotInfo {
 public:
-  unsigned int id;
-  std::string path;
-  std::string timestamp;
-  std::string player_name;
-  unsigned int current_map;
-  unsigned int lvl;
+  unsigned int id_slot, current_map, lvl;
+  std::string path, timestamp, player_name;
 };
 #endif

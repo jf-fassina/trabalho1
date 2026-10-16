@@ -9,8 +9,7 @@
 class SaveData {
 public:
   int version;
-  std::string timestamp;
-  std::string slot_name;
+  std::string timestamp, slot_name;
   PlayerSave player;
   std::vector<MapSave> map;
   ProgressSave progress;

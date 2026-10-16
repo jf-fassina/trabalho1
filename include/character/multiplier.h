@@ -5,14 +5,7 @@
 
 class Multiplier {
 private:
-  float hp;
-  float mp;
-  float atk;
-  float def;
-  float spa;
-  float spd;
-  float spe;
-  float lck;
+  float hp, mp, atk, def, spa, spd, spe, lck;
 
 public:
   StatusTable apply(StatusTable status_table);

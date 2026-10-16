@@ -8,10 +8,8 @@ class Character;
 
 class Attack {
 private:
-  unsigned int id_atk;
+  unsigned int id_atk, dmg, mp_cost;
   std::string name;
-  unsigned int dmg;
-  unsigned int mp_cost;
 
 public:
   void execute(Character& user, Character& target);

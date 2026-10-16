@@ -9,10 +9,8 @@ class Game; // see room_type.h
 
 class Room {
 private:
-  unsigned int id_room;
+  unsigned int id_room, width, height;
   std::string name;
-  unsigned int width;
-  unsigned int height;
   std::vector<Tile> tiles;
   std::shared_ptr<RoomType> type; // polymorphic: SafeRoom / UnsafeRoom family
 

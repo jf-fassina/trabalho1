@@ -9,8 +9,7 @@
 class CharClass {
 private:
   unsigned int id_class;
-  std::string name;
-  std::string desc;
+  std::string name, desc;
   Multiplier mult;
   SkillSet skills;
 
