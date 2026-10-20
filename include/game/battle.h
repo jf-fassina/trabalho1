@@ -18,9 +18,13 @@ private:
 public:
   void start();
   void nextTurn();
-  void executeAtk(Attack atk, Character& user, Character& target);
-  void executeDef(Defend def, Character& user);
-  bool isOver();
+  void executeAtk(const Attack& atk, Character& user, Character& target);
+  void executeDef(const Defend& def, Character& user);
+  bool isOver() const;
   void calculateRewards();
+  const Player &getPlayer() const;
+  const std::vector<NPC> &getEnemies() const;
+  const std::vector<Character*> &getTurnOrder() const;
+  unsigned int getCurrentTurn() const;
 };
 #endif

@@ -18,6 +18,24 @@ private:
   Position position;
 
 public:
-  void interact(Player player);
+  void interact(Player& player);
+
+  unsigned int getIdNpc() const;
+  unsigned int getXpReward() const;
+  unsigned int getLvl() const;
+  NPCType getType() const;
+  bool isInteractable() const;
+  bool isAlive() const;
+  const LootTable &getLootTable() const;
+  const Position &getPosition() const;
+
+  void setIdNpc(unsigned int id_npc);
+  void setXpReward(unsigned int xp_reward);
+  void setLvl(unsigned int lvl);
+  void setType(NPCType type);
+  void setInteractable(bool interactable);
+  void setAlive(bool alive);
+  void setLootTable(const LootTable &loot_table);
+  void setPosition(const Position &position);
 };
 #endif

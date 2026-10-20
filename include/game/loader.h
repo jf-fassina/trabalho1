@@ -13,11 +13,14 @@ private:
   std::string data_path;
 
 public:
-  GameMap loadGameMap(unsigned int id_map);
-  Race loadRace(unsigned int id_race);
-  CharClass loadClass(unsigned int id_class);
-  Item loadItem(unsigned int id_item);
-  NPC loadNPC(unsigned int id_npc);
+  GameMap loadGameMap(unsigned int id_map) const;
+  Race loadRace(unsigned int id_race) const;
+  CharClass loadClass(unsigned int id_class) const;
+  Item loadItem(unsigned int id_item) const;
+  NPC loadNPC(unsigned int id_npc) const;
+
+  const std::string &getDataPath() const;
+  void setDataPath(const std::string &data_path);
 };
 
 #endif

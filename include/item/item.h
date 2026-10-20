@@ -28,8 +28,25 @@ private:
   EquipSlot equip_slot;
 
 public:
-  unsigned int getItemStackLim();
+  unsigned int getItemStackLim() const;
   void use(Character& target);
+
+  unsigned int getId() const;
+  void setId(unsigned int id_item);
+  unsigned int getPrice() const;
+  void setPrice(unsigned int price);
+  const std::string &getName() const;
+  void setName(const std::string &name);
+  const std::string &getDesc() const;
+  void setDesc(const std::string &desc);
+  const StatusTable &getStatus() const;
+  void setStatus(const StatusTable &status);
+  Rarity getRarity() const;
+  void setRarity(Rarity rarity);
+  EquipSlot getEquipSlot() const;
+  void setEquipSlot(EquipSlot equip_slot);
+  unsigned int getStackLim() const;
+  void setStackLim(unsigned int stack_lim);
 };
 
 #endif

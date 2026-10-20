@@ -12,7 +12,10 @@ private:
 
 public:
   void onEnter(Game& game) override;
-  bool buy(Player player, Item item);
-  bool sell(Player player, Item item);
+  bool buy(Player& player, const Item& item);
+  bool sell(Player& player, const Item& item);
+
+  const std::vector<Item> &getStock() const;
+  void setStock(const std::vector<Item> &stock);
 };
 #endif

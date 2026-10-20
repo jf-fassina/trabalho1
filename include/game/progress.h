@@ -9,10 +9,13 @@ private:
   std::map<std::string, int> variables;
 
 public:
-  void setEvent(std::string key, bool value);
-  bool hasEvent(std::string key);
-  void setVariable(std::string key, int value);
-  int getVariable(std::string key);
+  void setEvent(const std::string& key, bool value);
+  bool hasEvent(const std::string& key) const;
+  void setVariable(const std::string& key, int value);
+  int getVariable(const std::string& key) const;
+
+  const std::map<std::string, bool> &getEvents() const;
+  const std::map<std::string, int> &getVariables() const;
 };
 
 #endif

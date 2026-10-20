@@ -11,6 +11,9 @@ private:
 
 public:
   void onEnter(Game& game) override;
-  std::vector<NPC> spawnEnemies();
+  std::vector<NPC> spawnEnemies() const;
+
+  const std::vector<NPC> &getEnemyPool() const;
+  void setEnemyPool(const std::vector<NPC> &enemy_pool);
 };
 #endif

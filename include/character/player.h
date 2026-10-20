@@ -12,14 +12,27 @@ class Player : public Character {
 private:
   Bag bag;
   SkillSet skills;
-  unsigned int lvl, xp;
+  unsigned int lvl, xp, gold;
   Position pos;
 
 public:
+  Player();
   void gainXP(unsigned int amount);
   void lvlUp();
-  bool equip(Item item);
-  int getRequiredXP();
+  bool equip(const Item& item);
+  int getRequiredXP() const;
+  const Bag &getBag() const;
+  void setBag(const Bag &bag);
+  const SkillSet &getSkills() const;
+  void setSkills(const SkillSet &skills);
+  unsigned int getLvl() const;
+  void setLvl(unsigned int lvl);
+  unsigned int getXp() const;
+  void setXp(unsigned int xp);
+  unsigned int getGold() const;
+  void setGold(unsigned int gold);
+  const Position &getPos() const;
+  void setPos(const Position &pos);
 };
 
 #endif

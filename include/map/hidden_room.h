@@ -10,5 +10,7 @@ private:
 public:
   void onEnter(Game& game) override;
   void reveal();
+
+  bool isDiscovered() const;
 };
 #endif

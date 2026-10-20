@@ -14,10 +14,10 @@ private:
   SaveMapper save_mapper;
 
 public:
-  bool saveGame(unsigned int slot, Game game);
+  bool saveGame(unsigned int slot, const Game& game);
   Game loadGame(unsigned int slot);
-  std::vector<SlotInfo> listSlots();
+  std::vector<SlotInfo> listSlots() const;
   bool deleteSlot(unsigned int slot);
-  bool existsSave(unsigned int slot);
+  bool existsSave(unsigned int slot) const;
 };
 #endif

@@ -8,12 +8,25 @@
 
 class Race {
 private:
+  static inline unsigned int current_id = 0;
   unsigned int id_race;
   std::string name, desc;
   Multiplier mult;
   SkillSet skills;
 
 public:
-  StatusTable applyMult(StatusTable& status_table);
+  Race();
+  Race(const std::string& name, const std::string& desc, const Multiplier& mult, const SkillSet& skills);
+  StatusTable applyMult(const StatusTable& status_table) const;
+  static unsigned int getCurrentID();
+  unsigned int getId() const;
+  const std::string& getName() const;
+  void setName(const std::string& name);
+  const std::string& getDesc() const;
+  void setDesc(const std::string& desc);
+  const Multiplier& getMult() const;
+  void setMult(const Multiplier& mult);
+  const SkillSet& getSkills() const;
+  void setSkills(const SkillSet& skills);
 };
 #endif

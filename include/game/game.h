@@ -21,7 +21,20 @@ private:
 public:
   void update(float dt);
   void changeMap(unsigned int id_map);
-  void startBattle(std::vector<NPC> enemies);
+  void startBattle(const std::vector<NPC>& enemies);
   void endBattle();
+
+  const Player &getPlayer() const;
+  void setPlayer(const Player &player);
+  const GameMap &getCurrentMap() const;
+  void setCurrentMap(const GameMap &current_map);
+  const GameMap &getBaseMap() const;
+  void setBaseMap(const GameMap &base_map);
+  const Progress &getProgress() const;
+  void setProgress(const Progress &progress);
+  const Battle &getBattle() const;
+  void setBattle(const Battle &battle);
+  GameState getState() const;
+  void setState(GameState game_state);
 };
 #endif

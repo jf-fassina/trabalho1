@@ -8,6 +8,17 @@ private:
   float hp, mp, atk, def, spa, spd, spe, lck;
 
 public:
-  StatusTable apply(StatusTable status_table);
+  Multiplier();
+  Multiplier(float hp, float mp, float atk, float def, float spa, float spd,
+             float spe, float lck);
+
+  float getHP() const;
+  float getMP() const;
+  float getAtk() const;
+  float getDef() const;
+  float getSpA() const;
+  float getSpD() const;
+  float getSpe() const;
+  float getLck() const;
 };
 #endif

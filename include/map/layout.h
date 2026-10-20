@@ -9,6 +9,9 @@ private:
   std::vector<Area> areas;
 
 public:
-  Area getArea(unsigned int id_area);
+  Area getArea(unsigned int id_area) const;
+
+  const std::vector<Area> &getAreas() const;
+  void setAreas(const std::vector<Area> &areas);
 };
 #endif

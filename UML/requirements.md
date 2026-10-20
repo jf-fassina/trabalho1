@@ -120,3 +120,4 @@ Style decision are how the game should feel for the user given a set feeling.
 | ST-01 | The game must have a 8bit pre globalization feeling.                                                      | Game Feeling  |
 | ST-02 | The game must be based in old school JRPGs ( but not limited to ), mainly the newly made Crescent Tower.  | Game Feeling  |
 | ST-03 | The game must have a compact UI/UX, enabling the view of all important stats, items, maps, etc.           | UI/UX         |
+| ST-04 | The game must be composed of 32x32 attributes                                                             | UI/UX         |

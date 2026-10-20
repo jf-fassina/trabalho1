@@ -8,7 +8,7 @@
 class Serializer {
 public:
   virtual ~Serializer() = default;
-  virtual void serialize(SaveData data, std::string path) = 0;
-  virtual SaveData deserialize(std::string path) = 0;
+  virtual void serialize(const SaveData& data, const std::string& path) const = 0;
+  virtual SaveData deserialize(const std::string& path) const = 0;
 };
 #endif

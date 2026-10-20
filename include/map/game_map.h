@@ -16,7 +16,22 @@ private:
   std::map<std::string, bool> flags;
 
 public:
-  void addNPC(NPC npc);
-  void rmNPC(NPC npc);
+  void addNPC(const NPC& npc);
+  void rmNPC(const NPC& npc);
+
+  unsigned int getId() const;
+  void setId(unsigned int id_map);
+  unsigned int getLvl() const;
+  void setLvl(unsigned int lvl);
+  const std::string &getName() const;
+  void setName(const std::string &name);
+  const Layout &getLayout() const;
+  void setLayout(const Layout &layout);
+  const std::vector<NPC> &getNPCs() const;
+  void setNPCs(const std::vector<NPC> &npcs);
+  const std::vector<Item> &getFloorItems() const;
+  void setFloorItems(const std::vector<Item> &floor_items);
+  const std::map<std::string, bool> &getFlags() const;
+  void setFlags(const std::map<std::string, bool> &flags);
 };
 #endif

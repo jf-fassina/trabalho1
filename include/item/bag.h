@@ -10,7 +10,14 @@ private:
   std::vector<ItemStack> items;
 
 public:
-  bool add(Item item);
-  bool rm(Item item);
+  Bag();
+  Bag(unsigned int cap);
+  bool add(const Item& item, unsigned int quant);
+  bool rm(const Item& item, unsigned int quantity = 1);
+  ItemStack* findItemStack(const Item& item);
+  unsigned int getCapacity() const;
+  void setCapacity(unsigned int capacity);
+  const std::vector<ItemStack>& getItems() const;
+  void setItems(const std::vector<ItemStack>& items);
 };
 #endif

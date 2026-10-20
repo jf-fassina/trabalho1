@@ -15,7 +15,20 @@ private:
   std::shared_ptr<RoomType> type; // polymorphic: SafeRoom / UnsafeRoom family
 
 public:
-  Tile getTile(unsigned int x, unsigned int y);
+  const Tile& getTile(unsigned int x, unsigned int y) const;
   void enter(Game& game);
+
+  unsigned int getId() const;
+  void setId(unsigned int id_room);
+  unsigned int getWidth() const;
+  void setWidth(unsigned int width);
+  unsigned int getHeight() const;
+  void setHeight(unsigned int height);
+  const std::string &getName() const;
+  void setName(const std::string &name);
+  const std::vector<Tile> &getTiles() const;
+  void setTiles(const std::vector<Tile> &tiles);
+  const std::shared_ptr<RoomType> &getType() const;
+  void setType(const std::shared_ptr<RoomType> &type);
 };
 #endif

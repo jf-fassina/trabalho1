@@ -5,7 +5,7 @@
 
 class BinarySerializer : public Serializer {
 public:
-  void serialize(SaveData data, std::string path) override;
-  SaveData deserialize(std::string path) override;
+  void serialize(const SaveData& data, const std::string& path) const override;
+  SaveData deserialize(const std::string& path) const override;
 };
 #endif

@@ -9,6 +9,9 @@ private:
   std::vector<Skill> list;
 
 public:
-  void add(Skill skill);
+  void add(const Skill& skill);
+  void rm(const Skill& skill);
+  const std::vector<Skill> &getList() const;
+  void setList(const std::vector<Skill> &list);
 };
 #endif

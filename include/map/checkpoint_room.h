@@ -7,7 +7,7 @@
 class CheckPointRoom : public SafeRoom {
 public:
   void onEnter(Game& game) override;
-  void restore(Player player);
-  void save(Player player);
+  void restore(Player& player);
+  void save(const Player& player);
 };
 #endif

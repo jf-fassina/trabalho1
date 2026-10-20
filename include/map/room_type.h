@@ -15,6 +15,9 @@ protected:
 public:
   virtual ~RoomType() = default;
   virtual void onEnter(Game& game) = 0;
+
+  const std::string &getName() const;
+  void setName(const std::string &name);
 };
 
 #endif

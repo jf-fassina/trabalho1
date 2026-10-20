@@ -19,15 +19,15 @@ private:
   Loader loader;
 
 public:
-  SaveData toSaveData(Game game);
-  Game toGame(SaveData data);
-  PlayerSave toPlayerSave(Player player);
-  Player fromPlayerSave(PlayerSave save);
-  MapSave toMapSave(GameMap map);
-  GameMap fromMapSave(MapSave save);
-  NPCSave toNPCSave(NPC npc);
-  NPC fromNPCSave(NPCSave save);
-  ProgressSave toProgressSave(Progress progress);
-  Progress fromProgressSave(ProgressSave save);
+  SaveData toSaveData(const Game& game);
+  Game toGame(const SaveData& data);
+  PlayerSave toPlayerSave(const Player& player);
+  Player fromPlayerSave(const PlayerSave& save);
+  MapSave toMapSave(const GameMap& map);
+  GameMap fromMapSave(const MapSave& save);
+  NPCSave toNPCSave(const NPC& npc);
+  NPC fromNPCSave(const NPCSave& save);
+  ProgressSave toProgressSave(const Progress& progress);
+  Progress fromProgressSave(const ProgressSave& save);
 };
 #endif
