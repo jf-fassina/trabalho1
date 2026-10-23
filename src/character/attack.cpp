@@ -12,5 +12,5 @@ unsigned int Attack::getDmg() const { return this->dmg; }
 void Attack::setDmg(unsigned int dmg) { this->dmg = dmg; }
 unsigned int Attack::getMpCost() const { return this->mp_cost; }
 void Attack::setMpCost(unsigned int mp_cost) { this->mp_cost = mp_cost; }
-const std::string &Attack::getName() const { return this->name; }
-void Attack::setName(const std::string &name) { this->name = name; }
+const std::string& Attack::getName() const { return this->name; }
+void Attack::setName(const std::string& name) { this->name = name; }

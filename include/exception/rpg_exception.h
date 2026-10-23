@@ -1,7 +1,5 @@
 #ifndef _RPG_EXCEPTION_H
 #define _RPG_EXCEPTION_H
-#include <stdexcept>
-#include <string>
 
 class RpgException : public std::runtime_error {
 public:

@@ -1,9 +1,7 @@
 #include "character/defend.h"
-#include <algorithm>
 #include <character/move_set.h>
 
 void MoveSet::addAtk(const Attack& atk) { attacks.push_back(atk); }
-
 void MoveSet::addDef(const Defend& def) { defenses.push_back(def); }
 
 void MoveSet::rmAtk(const Attack& atk) {

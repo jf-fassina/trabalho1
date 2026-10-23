@@ -9,6 +9,7 @@ private:
 
 public:
   Multiplier();
+  Multiplier(float mt);
   Multiplier(float hp, float mp, float atk, float def, float spa, float spd,
              float spe, float lck);
 

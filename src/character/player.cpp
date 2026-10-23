@@ -1,8 +1,12 @@
+#include "character/multiplier.h"
 #include <character/player.h>
 
 int Player::getRequiredXP() const {
-  int magic_mult = 222;
-  // k*lvl*ln(lvl + 1);
+  int magic_mult = 220;
+  // o numero eu tirei de revelaçoes feitas pelo demogorgon
+  // apos rasgar o veu da realidade e adentrar o plano transcendental
+
+  //                          k      *   lvl     *       ln(lvl + 1);
   return static_cast<int>(magic_mult * this->lvl * std::log(this->lvl + 1.0));
 }
 
@@ -46,7 +50,17 @@ void Player::lvlUp() {
     this->lvl++;
   }
 
-  // TODO: recompute status
+  // f(lvl) = 2^(lvl/14.2) / 6.7 + lvl
+  // isso da 120,2 vezes de bonus no nivel 100
+  // comportamento quase linear em ate aprox nivel 70
+  // acho q vale pq o grind e bem grande
+  // ( precisa de 4mi de xp para chegar ao lvl 100 hhehheheheheh )
+  // vai ser fd balancear...
+
+  this->base_status.applyMult(
+      Multiplier(std::pow(2, this->lvl / 14.2) / 6.7 + this->lvl));
+  // aqui mexe direto nos status base, ou seja recalcula tdo eu acredito
+  // pleo menos es a intencao
 }
 
 const Bag& Player::getBag() const { return this->bag; }
