@@ -14,6 +14,8 @@ set(SRC_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(ASSETS_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/assets")
 set(SDL3_LOCAL  "${CMAKE_CURRENT_SOURCE_DIR}/lib/sdl3")
+set(SDL3_TTF_LOCAL "${CMAKE_CURRENT_SOURCE_DIR}/lib/sdl3_ttf")
+set(CEREAL_DIR  "${CMAKE_CURRENT_SOURCE_DIR}/lib/cereal/include") # vendored, header-only
 
 # Sources
 file(GLOB LOGIC_SOURCES CONFIGURE_DEPENDS
@@ -22,10 +24,13 @@ file(GLOB LOGIC_SOURCES CONFIGURE_DEPENDS
   "${SRC_DIR}/item/*.cpp"
   "${SRC_DIR}/map/*.cpp"
   "${SRC_DIR}/save/*.cpp"
+  "${SRC_DIR}/random.cpp"
 )
 
 file(GLOB RENDER_SOURCES CONFIGURE_DEPENDS
   "${SRC_DIR}/render/*.cpp"
+  "${SRC_DIR}/input/*.cpp"
+  "${SRC_DIR}/screen/*.cpp"
 )
 
 add_library(project_warnings INTERFACE)
@@ -38,6 +43,7 @@ endif()
 # logic
 add_library(logic STATIC ${LOGIC_SOURCES})
 target_include_directories(logic PUBLIC ${INCLUDE_DIR})
+target_include_directories(logic SYSTEM PUBLIC ${CEREAL_DIR})
 target_link_libraries(logic PRIVATE project_warnings)
 
 # render
@@ -51,9 +57,21 @@ if(NOT SDL3_FOUND AND EXISTS "${SDL3_LOCAL}/CMakeLists.txt")
   add_subdirectory(${SDL3_LOCAL} EXCLUDE_FROM_ALL)
 endif()
 
+# SDL3_ttf (fonts): system install first, else the vendored copy (freetype and
+# harfbuzz are bundled in it)
 if(TARGET SDL3::SDL3)
-  message(STATUS "SDL3: found, linking to render")
-  target_link_libraries(render PUBLIC SDL3::SDL3)
+  find_package(SDL3_ttf QUIET CONFIG)
+  if(NOT SDL3_ttf_FOUND AND EXISTS "${SDL3_TTF_LOCAL}/CMakeLists.txt")
+    set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
+    set(SDLTTF_SAMPLES OFF CACHE BOOL "" FORCE)
+    set(SDLTTF_INSTALL OFF CACHE BOOL "" FORCE)
+    add_subdirectory(${SDL3_TTF_LOCAL} EXCLUDE_FROM_ALL)
+  endif()
+endif()
+
+if(TARGET SDL3::SDL3 AND TARGET SDL3_ttf::SDL3_ttf)
+  message(STATUS "SDL3 + SDL3_ttf: found, linking to render")
+  target_link_libraries(render PUBLIC SDL3::SDL3 SDL3_ttf::SDL3_ttf)
 else()
   message(STATUS "SDL3: not found (put it in lib/sdl3 or install it); building without it")
 endif()
