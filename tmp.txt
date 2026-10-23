@@ -1,67 +1,74 @@
-Núcleo (6)
-- Main, 
-- Game, 
-- Progress, 
-- Renderer, 
-- Loader, 
-- Battle
+TODO:
+operator== para item
 
-Mundo (13)
-- GameMap, 
-- Layout, 
-- Area, 
-- Room, 
-- Tile, 
-- RoomType (abstrata), 
-- Safe (abstrata), 
-- Unsafe (abstrata), 
-- Checkpoint, 
-- Shop, 
-- Hidden, 
-- Normal, 
-- Boss
+== TODOs in code ==
 
-Personagens e combate (13)
-- Character (abstrata), 
-- Player, 
-- NPC, 
-- Position, 
-- Race, 
-- CharClass, 
-- Multiplier, 
-- StatusTable, 
-- SkillSet, 
-- Skill, 
-- MoveSet, 
-- Attack, 
-- Defend
+src/character/character.cpp:24: throw unsuficient MP exception
 
-Itens (4)
-- Item, 
-- ItemStack, 
-- Bag, 
-- LootTable
+src/character/npc.cpp:7: talk or give quest
+src/character/npc.cpp:10: open shop
+src/character/npc.cpp:13: start Battle
+src/character/npc.cpp:16: start Boss battle
+src/character/npc.cpp:19: do nothing?
 
-Enumerações (4)
-- GameState, 
-- NPCType, 
-- Rarity, 
-- EquipSlot
+src/character/player.cpp:24: both hands
+src/character/player.cpp:26: right hand
+src/character/player.cpp:28: left hand
+src/character/player.cpp:30: helmet
+src/character/player.cpp:32: chestplate
+src/character/player.cpp:34: leggings
+src/character/player.cpp:36: boots
+src/character/player.cpp:38: accessory
+src/character/player.cpp:40: bag
 
-Persistência (16)
-- SaveManager, 
-- SaveMapper, 
-- Serializer (interface), 
-- JsonSerializer, 
-- BinarySerializer, 
-- SlotInfo, 
-- SaveData, 
-- ProgressSave, 
-- MapSave, 
-- PlayerSave, 
-- MoveSetSave, 
-- PositionSave, 
-- NPCSave, 
-- StatusTableSave, 
-- BagSave, 
-- ItemSave
+src/game/battle.cpp:5: build turn_order from player + enemies (sorted by speed, FR-13)
+src/game/battle.cpp:9: advance current_turn, wrap around turn_order, skip incapacitated
+src/game/battle.cpp:14: delegate to atk.execute(user, target)
+src/game/battle.cpp:25: delegate to def.execute(user)
+src/game/battle.cpp:37: sum NPC xpReward -> player.gainXP, roll each enemy's LootTable
+
+src/game/game.cpp:4: update according to game_state (EXPLORING / BATTLE / MENU / DIALOGUE)
+src/game/game.cpp:8: check collision (Tile::isWalkable, NPCs) before moving
+src/game/game.cpp:16: attack whatever is on tile (tx, ty)
+src/game/game.cpp:20: interact with whatever is on tile (tx, ty)
+src/game/game.cpp:25: load the map through Loader and replace current_map
+src/game/game.cpp:29: create the Battle, set game_state = BATTLE
+src/game/game.cpp:36: battle.calculateRewards(), set game_state = EXPLORING
+
+src/game/loader.cpp:4: read map data from data_path
+src/game/loader.cpp:8: read race data from data_path
+src/game/loader.cpp:12: read class data from data_path
+src/game/loader.cpp:16: read item data from data_path
+src/game/loader.cpp:20: read npc data from data_path
+
+src/game/progress.cpp:4: events[key] = value
+src/game/progress.cpp:8: look up key in events
+src/game/progress.cpp:13: variables[key] = value
+src/game/progress.cpp:20: look up key in variables
+
+src/item/item.cpp:7: consumables are depleted on use (BR-13); apply item effect to target.
+
+src/main.cpp:75: parse args, set up game / save_manager / loader
+src/main.cpp:176: mute/unmute the audio system once there is one
+src/main.cpp:203: real new game once Loader builds maps
+
+src/map/checkpoint_room.cpp:10: checkpoint entry (no auto-save, saving happens on interact)
+src/map/checkpoint_room.cpp:14: open slot picker (SaveManager::listSlots), then save(game, slot)
+src/map/checkpoint_room.cpp:18: trigger a save (only allowed in checkpoints, FR-20)
+
+src/map/normal_room.cpp:5: pick enemies from enemy_pool
+
+src/map/room.cpp:5: return tiles[y * width + x] (bounds checked)
+src/map/room.cpp:9: delegate to type.onEnter(game)
+
+src/map/safe_room.cpp:5: safe room entry (no encounters)
+
+src/map/unsafe_room.cpp:7: random roll against encounter_rate
+src/map/unsafe_room.cpp:12: if rollEncounter() -> game.startBattle(...)
+
+src/render/renderer.cpp:324: dispatch on game state (battle / menu / dialogue)
+src/render/renderer.cpp:338: draw tiles from game_map.getLayout() once Loader builds real maps;
+src/render/renderer.cpp:491: draw the real explored rooms; this is the kit's sample minimap
+src/render/renderer.cpp:503: bind items/skills to the hotbar; slots are empty until then
+src/render/renderer.cpp:516: draw the side-view battle screen
+src/render/renderer.cpp:520: draw the menu
