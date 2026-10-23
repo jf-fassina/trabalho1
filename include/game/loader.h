@@ -4,6 +4,7 @@
 #include <character/char_class.h>
 #include <character/npc.h>
 #include <character/race.h>
+#include <game/game.h>
 #include <item/item.h>
 #include <map/game_map.h>
 #include <reused.h>
@@ -18,6 +19,8 @@ public:
   CharClass loadClass(unsigned int id_class) const;
   Item loadItem(unsigned int id_item) const;
   NPC loadNPC(unsigned int id_npc) const;
+  // Hand-built game for `--demo` and "NOVO JOGO", until the data files exist.
+  Game loadDemoGame() const;
 
   const std::string &getDataPath() const;
   void setDataPath(const std::string &data_path);

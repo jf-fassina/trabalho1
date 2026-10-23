@@ -9,6 +9,8 @@
 
 enum NPCType { FRIENDLY, MERCHANT, ENEMY, BOSS };
 
+class Game; // npc.h is included by game.h
+
 class NPC : public Character {
 private:
   unsigned int id_npc, xp_reward, lvl;
@@ -16,9 +18,10 @@ private:
   bool interactable, alive;
   LootTable loot_table;
   Position position;
+  std::vector<std::string> dialogue; // one page per string
 
 public:
-  void interact(Player& player);
+  void interact(Game& game);
 
   unsigned int getIdNpc() const;
   unsigned int getXpReward() const;
@@ -28,7 +31,7 @@ public:
   bool isAlive() const;
   const LootTable &getLootTable() const;
   const Position &getPosition() const;
-
+  const std::vector<std::string> &getDialogue() const;
   void setIdNpc(unsigned int id_npc);
   void setXpReward(unsigned int xp_reward);
   void setLvl(unsigned int lvl);
@@ -37,5 +40,6 @@ public:
   void setAlive(bool alive);
   void setLootTable(const LootTable &loot_table);
   void setPosition(const Position &position);
+  void setDialogue(const std::vector<std::string> &dialogue);
 };
 #endif

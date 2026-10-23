@@ -1,13 +1,16 @@
 #include <character/npc.h>
+#include <game/game.h>
 
-void NPC::interact(Player& player) {
+void NPC::interact(Game& game) {
   // vai depender no type
   switch (type) {
   case FRIENDLY:
     // TODO: talk or give quest
+    game.openDialogue(*this);
     break;
   case MERCHANT:
     // TODO: open shop
+    game.openDialogue(*this);
     break;
   case ENEMY:
     // TODO: start Battle
@@ -17,6 +20,7 @@ void NPC::interact(Player& player) {
     break;
   default:
     // TODO: do nothing?
+    // throw rpg_exception retardedNPC !!!!
     break;
   }
 }
@@ -29,7 +33,6 @@ bool NPC::isInteractable() const { return this->interactable; }
 bool NPC::isAlive() const { return this->alive; }
 const LootTable& NPC::getLootTable() const { return this->loot_table; }
 const Position& NPC::getPosition() const { return this->position; }
-
 void NPC::setIdNpc(unsigned int id_npc) { this->id_npc = id_npc; }
 void NPC::setXpReward(unsigned int xp_reward) { this->xp_reward = xp_reward; }
 void NPC::setLvl(unsigned int lvl) { this->lvl = lvl; }
@@ -42,3 +45,9 @@ void NPC::setLootTable(const LootTable& loot_table) {
   this->loot_table = loot_table;
 }
 void NPC::setPosition(const Position& position) { this->position = position; }
+const std::vector<std::string>& NPC::getDialogue() const {
+  return this->dialogue;
+}
+void NPC::setDialogue(const std::vector<std::string>& dialogue) {
+  this->dialogue = dialogue;
+}
