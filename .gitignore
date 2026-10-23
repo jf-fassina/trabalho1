@@ -22,3 +22,6 @@ compile_commands.json
 .idea/
 *.swp
 .DS_Store
+
+settings.cfg
+saves/
