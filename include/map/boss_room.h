@@ -11,7 +11,6 @@ private:
 
 public:
   void onEnter(Game& game) override;
-
   const NPC &getBoss() const;
   void setBoss(const NPC &boss);
   bool isDefeated() const;

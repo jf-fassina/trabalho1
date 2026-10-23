@@ -7,13 +7,15 @@
 
 class NormalRoom : public UnsafeRoom {
 private:
-  std::vector<NPC> enemy_pool;
+  // each entry: enemy group + spawn weight
+  std::vector<std::pair<std::vector<NPC>, unsigned int>> enemy_pool;
 
 public:
   void onEnter(Game& game) override;
   std::vector<NPC> spawnEnemies() const;
 
-  const std::vector<NPC> &getEnemyPool() const;
-  void setEnemyPool(const std::vector<NPC> &enemy_pool);
+  using EnemyPool = std::vector<std::pair<std::vector<NPC>, unsigned int>>;
+  const EnemyPool& getEnemyPool() const;
+  void setEnemyPool(const EnemyPool& enemy_pool);
 };
 #endif
