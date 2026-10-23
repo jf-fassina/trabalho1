@@ -3,8 +3,21 @@
 
 #include <reused.h>
 
+class AttackSave {
+public:
+  std::string name;
+  unsigned int dmg, mp_cost;
+};
+
+class DefendSave {
+public:
+  std::string name;
+  unsigned int deduction, duration, mp_cost;
+};
+
 class MoveSetSave {
 public:
-  std::vector<unsigned int> id_atks, id_defs;
+  std::vector<AttackSave> attacks;
+  std::vector<DefendSave> defenses;
 };
 #endif

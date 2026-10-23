@@ -13,7 +13,11 @@ private:
   std::shared_ptr<Serializer> serializer; // Json or Binary
   SaveMapper save_mapper;
 
+  std::string slotPath(unsigned int slot) const;
+
 public:
+  SaveManager(const std::string& directory,
+              std::shared_ptr<Serializer> serializer);
   bool saveGame(unsigned int slot, const Game& game);
   Game loadGame(unsigned int slot);
   std::vector<SlotInfo> listSlots() const;
