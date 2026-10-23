@@ -45,3 +45,10 @@ unsigned int Bag::getCapacity() const { return this->capacity; }
 void Bag::setCapacity(unsigned int capacity) { this->capacity = capacity; }
 const std::vector<ItemStack>& Bag::getItems() const { return this->items; }
 void Bag::setItems(const std::vector<ItemStack>& items) { this->items = items; }
+
+const ItemStack* Bag::getEquipped(EquipSlot slot) const {
+  for (const ItemStack& st : this->items)
+    if (st.isEquipped() && st.getItem().getEquipSlot() == slot)
+      return &st;
+  return nullptr;
+}

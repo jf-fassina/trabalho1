@@ -1,7 +1,6 @@
 #include <item/item_stack.h>
 
 ItemStack::ItemStack() {}
-
 ItemStack::ItemStack(const Item& item, unsigned int quant)
     : item(item), quantity(quant) {}
 

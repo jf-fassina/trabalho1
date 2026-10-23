@@ -4,9 +4,7 @@
 unsigned int Item::getItemStackLim() const { return this->stack_lim; }
 
 void Item::use(Character& target) {
-  // TODO:
-  // consumables are depleted on use (BR-13);
-  // apply item effect to target.
+  // TODO: consumables are depleted on use (BR-13); apply item effect to target.
 }
 
 unsigned int Item::getId() const { return this->id_item; }
