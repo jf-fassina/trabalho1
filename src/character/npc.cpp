@@ -6,21 +6,34 @@ void NPC::interact(Game& game) {
   switch (type) {
   case FRIENDLY:
     // TODO: talk or give quest
+    // Dialogue already opens. Quest: if Progress has no event
+    // "quest_<id_npc>_given", set it and show the quest lines; if the
+    // quest is done, give the reward and set "quest_<id_npc>_done".
     game.openDialogue(*this);
     break;
   case MERCHANT:
     // TODO: open shop
+    // After the dialogue, open a shop screen (new ShopScreen class) with
+    // the current ShopRoom's stock; buy/sell go through ShopRoom::buy/sell.
+    // Game cannot push screens: set game_state = MENU (or a flag) and let
+    // ExploreScreen push it.
     game.openDialogue(*this);
     break;
   case ENEMY:
     // TODO: start Battle
+    // game.startBattle({*this});
     break;
   case BOSS:
     // TODO: start Boss battle
+    // game.startBattle({*this}); mark it as a boss battle: no flee, and on
+    // a win Game::endBattle sets BossRoom defeated + Progress event.
     break;
   default:
     // TODO: do nothing?
     // throw rpg_exception retardedNPC !!!!
+    // Every NPCType is handled above, so this only runs on bad data (an
+    // int cast to NPCType). Throw RpgException("unknown NPC type") or
+    // leave it empty.
     break;
   }
 }

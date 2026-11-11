@@ -47,6 +47,10 @@ void TitleScreen::choose() {
   switch (selected) {
   case NEW_GAME:
     // TODO: real new game once Loader builds maps
+    // Loader builds maps now (Loader::loadGameMap). Build the Game:
+    // game.setCurrentMap(loader.loadGameMap(0)), base map the same, player
+    // from character creation (name, race via loadRace, class via
+    // loadClass), placed in map 0's first CHECKPOINT room.
     game = manager.getLoader().loadDemoGame();
     manager.replaceAll(std::make_unique<ExploreScreen>(manager));
     break;

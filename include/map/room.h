@@ -1,6 +1,7 @@
 #ifndef _ROOM_H
 #define _ROOM_H
 
+#include <map/map_object.h>
 #include <map/room_type.h>
 #include <map/tile.h>
 #include <reused.h>
@@ -10,8 +11,10 @@ class Game; // see room_type.h
 class Room {
 private:
   unsigned int id_room, width, height;
-  std::string name;
-  std::vector<Tile> tiles;
+  std::string name, category; // category: CHECKPOINT, CORRIDOR, NORMAL, ...
+  std::vector<Tile> tiles;    // row-major, width * height
+  TileId base_floor;          // drawn under overlay tiles (props)
+  std::vector<MapObject> objects;
   std::shared_ptr<RoomType> type; // polymorphic: SafeRoom / UnsafeRoom family
 
 public:
@@ -28,6 +31,12 @@ public:
   void setName(const std::string &name);
   const std::vector<Tile> &getTiles() const;
   void setTiles(const std::vector<Tile> &tiles);
+  const std::string &getCategory() const;
+  void setCategory(const std::string &category);
+  TileId getBaseFloor() const;
+  void setBaseFloor(TileId base_floor);
+  const std::vector<MapObject> &getObjects() const;
+  void setObjects(const std::vector<MapObject> &objects);
   const std::shared_ptr<RoomType> &getType() const;
   void setType(const std::shared_ptr<RoomType> &type);
 };

@@ -91,3 +91,18 @@ if(EXISTS "${ASSETS_DIR}")
             "${ASSETS_DIR}" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
   )
 endif()
+
+# Map data test: loads every map in assets/data through the Loader
+# (ctest --test-dir build). Data validation of the layouts themselves:
+# python3 tools/maps/validate.py
+# tests/ and tools/ are local-only (.gitignore); skip when absent.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/map_data_test.cpp")
+  enable_testing()
+  add_executable(map_data_test tests/map_data_test.cpp)
+  target_link_libraries(map_data_test PRIVATE logic project_warnings)
+  add_test(NAME map_data COMMAND map_data_test "${ASSETS_DIR}/data/")
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tools/maps/validate.py")
+    add_test(NAME map_layouts COMMAND python3 "${CMAKE_CURRENT_SOURCE_DIR}/tools/maps/validate.py")
+    add_test(NAME map_validator COMMAND python3 "${CMAKE_CURRENT_SOURCE_DIR}/tools/maps/test_validate.py")
+  endif()
+endif()

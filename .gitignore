@@ -25,3 +25,9 @@ compile_commands.json
 
 settings.cfg
 saves/
+
+# TOOLS 
+# TODO: REMOVER P/ ENVIO?
+prompt.md
+tools/
+tests/

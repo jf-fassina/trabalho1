@@ -18,6 +18,7 @@ CharClass::CharClass(const std::string& name, const std::string& desc,
       skills(skills) {}
 
 unsigned int CharClass::getId() const { return this->id_class; }
+void CharClass::setId(unsigned int id_class) { this->id_class = id_class; }
 const std::string& CharClass::getName() const { return this->name; }
 void CharClass::setName(const std::string& name) { this->name = name; }
 const std::string& CharClass::getDesc() const { return this->desc; }

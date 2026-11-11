@@ -1,0 +1,15 @@
+{
+  "items": [
+    {"id": 0, "name": "Chapéu de Aba Larga", "desc": "Protege do sol do pampa.", "price": 10, "stack_lim": 1, "rarity": "COMMON", "equip_slot": "HELMET", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 1, "name": "Poncho de Lã", "desc": "Quente e resistente.", "price": 25, "stack_lim": 1, "rarity": "UNCOMMON", "equip_slot": "CHESTPLATE", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 2, "name": "Facão de Campo", "desc": "Golpe simples, 1 alvo.", "price": 40, "stack_lim": 1, "rarity": "RARE", "equip_slot": "RIGHT_HAND", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 3, "name": "Bombacha Bordada", "desc": "Bordada pela Vó Chica.", "price": 80, "stack_lim": 1, "rarity": "EPIC", "equip_slot": "LEGGINGS", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 4, "name": "Botas de Garrão", "desc": "Couro cru, firmes no barro.", "price": 10, "stack_lim": 1, "rarity": "COMMON", "equip_slot": "BOOTS", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 5, "name": "Rodela de Couro", "desc": "Escudo leve de couro.", "price": 25, "stack_lim": 1, "rarity": "UNCOMMON", "equip_slot": "LEFT_HAND", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 6, "name": "Cuia de Mate", "desc": "Chimarrão quente: recupera PV.", "price": 5, "stack_lim": 10, "rarity": "COMMON", "equip_slot": "BAG", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 7, "name": "Lança de Lanceiro", "desc": "Herança dos lanceiros farroupilhas.", "price": 120, "stack_lim": 1, "rarity": "EPIC", "equip_slot": "RIGHT_HAND", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 8, "name": "Chave de Ferro", "desc": "Abre portas de ferro trancadas.", "price": 30, "stack_lim": 5, "rarity": "UNCOMMON", "equip_slot": "BAG", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 9, "name": "Erva-mate", "desc": "Para um chimarrão: recupera PM.", "price": 8, "stack_lim": 10, "rarity": "COMMON", "equip_slot": "BAG", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}},
+    {"id": 10, "name": "Boleadeira", "desc": "Três pedras de couro trançado.", "price": 60, "stack_lim": 1, "rarity": "RARE", "equip_slot": "ACCESSORY", "status": {"hp": 0, "mp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0, "lck": 0}}
+  ]
+}

@@ -1,5 +1,12 @@
 #include <map/shop_room.h>
 
+void ShopRoom::onEnter(Game& game) {
+  // TODO: shop entry (open the shop menu)
+  // Game cannot push screens: set game_state = MENU (or a "shop open"
+  // flag) and let ExploreScreen push a ShopScreen showing getStock();
+  // the screen calls buy()/sell() below.
+}
+
 bool ShopRoom::buy(Player& player, const Item& item, unsigned int qnt) {
   // it e o iterador da pos do item
   // o .end() nao eres o ultimo item

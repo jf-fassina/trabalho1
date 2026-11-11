@@ -15,6 +15,7 @@ Race::Race(const std::string& name, const std::string& desc,
       skills(skills) {}
 
 unsigned int Race::getId() const { return this->id_race; }
+void Race::setId(unsigned int id_race) { this->id_race = id_race; }
 const std::string& Race::getName() const { return this->name; }
 void Race::setName(const std::string& name) { this->name = name; }
 const std::string& Race::getDesc() const { return this->desc; }

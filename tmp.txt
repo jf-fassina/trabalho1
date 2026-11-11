@@ -5,11 +5,11 @@ operator== para item
 
 src/character/character.cpp:24: throw unsuficient MP exception
 
-src/character/npc.cpp:7: talk or give quest
-src/character/npc.cpp:10: open shop
-src/character/npc.cpp:13: start Battle
-src/character/npc.cpp:16: start Boss battle
-src/character/npc.cpp:19: do nothing?
+src/character/npc.cpp:8: talk or give quest
+src/character/npc.cpp:12: open shop
+src/character/npc.cpp:16: start Battle
+src/character/npc.cpp:19: start Boss battle
+src/character/npc.cpp:22: do nothing?
 
 src/character/player.cpp:24: both hands
 src/character/player.cpp:26: right hand
@@ -31,15 +31,12 @@ src/game/game.cpp:4: update according to game_state (EXPLORING / BATTLE / MENU /
 src/game/game.cpp:8: check collision (Tile::isWalkable, NPCs) before moving
 src/game/game.cpp:16: attack whatever is on tile (tx, ty)
 src/game/game.cpp:20: interact with whatever is on tile (tx, ty)
-src/game/game.cpp:25: load the map through Loader and replace current_map
-src/game/game.cpp:29: create the Battle, set game_state = BATTLE
-src/game/game.cpp:36: battle.calculateRewards(), set game_state = EXPLORING
-
-src/game/loader.cpp:4: read map data from data_path
-src/game/loader.cpp:8: read race data from data_path
-src/game/loader.cpp:12: read class data from data_path
-src/game/loader.cpp:16: read item data from data_path
-src/game/loader.cpp:20: read npc data from data_path
+src/game/game.cpp:30: only reach NPCs next to the player
+src/game/game.cpp:55: act on the command (attack/defend via Battle, item/skill pickers,
+src/game/game.cpp:60: equip/unequip gear or use a consumable (Item::use) from the bag
+src/game/game.cpp:66: load the map through Loader and replace current_map
+src/game/game.cpp:70: create the Battle, set game_state = BATTLE
+src/game/game.cpp:79: battle.calculateRewards(), set game_state = EXPLORING
 
 src/game/progress.cpp:4: events[key] = value
 src/game/progress.cpp:8: look up key in events
@@ -48,13 +45,15 @@ src/game/progress.cpp:20: look up key in variables
 
 src/item/item.cpp:7: consumables are depleted on use (BR-13); apply item effect to target.
 
-src/main.cpp:75: parse args, set up game / save_manager / loader
-src/main.cpp:176: mute/unmute the audio system once there is one
-src/main.cpp:203: real new game once Loader builds maps
+src/main.cpp:14: parse args, set up game / save_manager / loader
+
+src/map/boss_room.cpp:4: boss entry (start the boss battle if not defeated)
 
 src/map/checkpoint_room.cpp:10: checkpoint entry (no auto-save, saving happens on interact)
 src/map/checkpoint_room.cpp:14: open slot picker (SaveManager::listSlots), then save(game, slot)
 src/map/checkpoint_room.cpp:18: trigger a save (only allowed in checkpoints, FR-20)
+
+src/map/hidden_room.cpp:4: hidden room entry (reveal on discovery)
 
 src/map/normal_room.cpp:5: pick enemies from enemy_pool
 
@@ -63,12 +62,19 @@ src/map/room.cpp:9: delegate to type.onEnter(game)
 
 src/map/safe_room.cpp:5: safe room entry (no encounters)
 
+src/map/shop_room.cpp:4: shop entry (open the shop menu)
+
 src/map/unsafe_room.cpp:7: random roll against encounter_rate
 src/map/unsafe_room.cpp:12: if rollEncounter() -> game.startBattle(...)
 
-src/render/renderer.cpp:324: dispatch on game state (battle / menu / dialogue)
-src/render/renderer.cpp:338: draw tiles from game_map.getLayout() once Loader builds real maps;
-src/render/renderer.cpp:491: draw the real explored rooms; this is the kit's sample minimap
-src/render/renderer.cpp:503: bind items/skills to the hotbar; slots are empty until then
-src/render/renderer.cpp:516: draw the side-view battle screen
-src/render/renderer.cpp:520: draw the menu
+src/render/hud_view.cpp:28: draw tiles from game_map.getLayout() once Loader builds real maps;
+src/render/hud_view.cpp:182: draw the real explored rooms; this is the kit's sample minimap
+src/render/hud_view.cpp:194: bind items/skills to the hotbar; slots are empty until then
+
+src/screen/battle_screen.cpp:113: show the battle log once Battle keeps one
+
+src/screen/inventory_screen.cpp:54: per-item icon once Loader reads item data
+
+src/screen/settings_screen.cpp:111: mute/unmute the audio system once there is one
+
+src/screen/title_screen.cpp:49: real new game once Loader builds maps

@@ -3,6 +3,11 @@
 
 std::vector<NPC> NormalRoom::spawnEnemies() const {
   // TODO: pick enemies from enemy_pool
+  // Must return a value (now it falls off the end: undefined behaviour,
+  // same crash as Room::getTile). Weighted pick:
+  // 1. enemy_pool empty -> return {}.
+  // 2. total = sum of weights; r = uniform 0..total-1 (Random::rng()).
+  // 3. walk the pool, r -= weight; return the group where r < weight.
   
 }
 

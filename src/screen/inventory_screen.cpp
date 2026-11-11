@@ -52,6 +52,9 @@ void InventoryScreen::handleInput(const Input& input) {
 void InventoryScreen::drawItem(UIKit& ui, const Item& item, int x, int y) {
   if (item.getEquipSlot() == BAG) {
     // TODO: per-item icon once Loader reads item data
+    // Loader reads items.json now. Add an "icon" field (index in
+    // icons_16.png) to items.json and to Item (getIcon/setIcon), read it
+    // in Loader, and use it here instead of the fixed 7 (cuia).
     const int icon = SpriteCatalog::ICON;
     ui.blit(ui.sprite(SpriteCatalog::ICONS), 7 * icon, 0, icon, icon, x + 24,
             y + 24, 48, 48);

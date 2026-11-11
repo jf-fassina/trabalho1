@@ -22,6 +22,7 @@ public:
   CharClass(const std::string& name, const std::string& desc, const Multiplier& mult, const SkillSet& skills);
 
   unsigned int getId() const;
+  void setId(unsigned int id_class);
   const std::string &getName() const;
   void setName(const std::string &name);
   const std::string &getDesc() const;

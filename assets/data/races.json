@@ -1,0 +1,6 @@
+{
+  "races": [
+    {"id": 0, "name": "Humano", "desc": "Gente do pampa.", "mult": {"hp": 1.0, "mp": 1.0, "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0, "lck": 1.0}, "skills": []},
+    {"id": 1, "name": "Monstro", "desc": "Criatura das lendas do pampa.", "mult": {"hp": 1.0, "mp": 1.0, "atk": 1.0, "def": 1.0, "spa": 1.0, "spd": 1.0, "spe": 1.0, "lck": 1.0}, "skills": []}
+  ]
+}

@@ -1,6 +1,8 @@
 #ifndef _RPG_EXCEPTION_H
 #define _RPG_EXCEPTION_H
 
+#include <reused.h>
+
 class RpgException : public std::runtime_error {
 public:
   explicit RpgException(const std::string& msg) : std::runtime_error(msg) {}
@@ -28,5 +30,14 @@ public:
 class InventoryFull : public RpgException {
 public:
   InventoryFull() : RpgException("Inventory full") {}
+};
+
+class DataNotFound : public RpgException {
+public:
+  DataNotFound(const std::string& file, unsigned int id)
+      : RpgException("Data not found: id " + std::to_string(id) + " in " +
+                     file) {}
+  explicit DataNotFound(const std::string& what)
+      : RpgException("Data not found: " + what) {}
 };
 #endif

@@ -27,20 +27,27 @@ bool HudView::tileAt(const Player& player, float x, float y, int& tx,
 void HudView::renderMap(const GameMap& game_map, const Player& player) {
   // TODO: draw tiles from game_map.getLayout() once Loader builds real maps;
   // until then a fixed room (wall row on top, stone floor, carpet) stands in
+  // Loader builds real maps now. Steps:
+  // 1. current room: needs the current room id (Game/Position).
+  // 2. each view cell (col, row): room x = player x + col - PLAYER_COL,
+  //    y = player y + row - PLAYER_ROW; outside the room -> leave black.
+  // 3. draw the base floor sprite, then the tile's own sprite (for an
+  //    overlay tile, isOverlay(), the floor shows under it).
+  // 4. NPCs at their positions, then the player at PLAYER_COL/PLAYER_ROW.
   ui.panel(VIEW_PANEL_X, VIEW_PANEL_Y, VIEW_PANEL_W, VIEW_PANEL_H);
   ui.fillRect(VIEW_X, VIEW_Y, VIEW_W, VIEW_H, Palette::OUTLINE);
   const int carpet_col = PLAYER_COL;
   for (int row = 0; row < VIEW_ROWS; ++row) {
     for (int col = 0; col < VIEW_COLS; ++col) {
-      const char* tile = "sprites/tiles/tile_stone_floor.png";
+      const char* tile = "sprites/tiles/floor_stone.png";
       if (row == 0) {
-        tile = "sprites/tiles/tile_stone_wall.png";
+        tile = "sprites/tiles/wall_stone_face.png";
         if (col % 6 == 3)
-          tile = "sprites/tiles/tile_wall_torch.png";
+          tile = "sprites/tiles/wall_stone_torch.png";
         if (col == carpet_col)
-          tile = "sprites/tiles/door_closed.png";
+          tile = "sprites/tiles/door_wood_bottom.png";
       } else if (col == carpet_col) {
-        tile = "sprites/tiles/tile_carpet.png";
+        tile = "sprites/tiles/floor_rug.png";
       }
       ui.blit(tile, VIEW_X + col * TILE_PX, VIEW_Y + row * TILE_PX, TILE_PX,
               TILE_PX);
@@ -181,6 +188,10 @@ void HudView::renderMinimapPanel() {
   ui.fillRect(box_x, box_y, box_w, box_h, Palette::OUTLINE);
   // TODO: draw the real explored rooms; this is the kit's sample minimap
   // (24x14 px), scaled by the largest whole factor that fits, and centered
+  // Needs "seen" flags per room (GameMap flags "seen_<room>", set in
+  // Room::enter) and a place for each room (rooms have no world
+  // position: add one, or lay them out in a grid by id). Draw each seen
+  // room as a small rect, the current one in Palette::GOLD.
   const int scale = std::max(1, std::min(box_w / 24, box_h / 14));
   const int w = 24 * scale, h = 14 * scale;
   ui.blit("sprites/ui/minimap.png", box_x + (box_w - w) / 2,
@@ -192,6 +203,9 @@ void HudView::renderHotbarPanel() {
   ui.panel(x, y, COL_W, HOTBAR_H);
   ui.text(Font::Tiny, "ATALHOS", x + 10, y + 10, Palette::GOLD);
   // TODO: bind items/skills to the hotbar; slots are empty until then
+  // Add a hotbar to Player (4 slots, each an item id or skill id) and
+  // keys 1-4 to Input. Here draw the icon of slot i; pressing key i
+  // calls Game::useItem (item) or uses the skill.
   const int pitch = SLOT + 16;
   const int gx = x + (COL_W - (3 * pitch + SLOT)) / 2;
   for (int i = 0; i < 4; ++i) {

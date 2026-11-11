@@ -109,6 +109,9 @@ void SettingsScreen::handleInput(const Input& input) {
   }
   manager.getRenderer().applySettings(settings);
   // TODO: mute/unmute the audio system once there is one
+  // When an audio class exists (SDL3 audio wrapper), call something like
+  // audio.setMuted(!settings.isAudio()) here and once at startup in
+  // Main::main after settings.load().
 }
 
 void SettingsScreen::render(Renderer& renderer) {

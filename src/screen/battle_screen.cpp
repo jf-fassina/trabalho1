@@ -111,6 +111,10 @@ void BattleScreen::render(Renderer& renderer) {
 
   // message panel
   // TODO: show the battle log once Battle keeps one
+  // Add std::vector<std::string> log to Battle (private, getLog()).
+  // Battle::start pushes "<name> aparece!", executeAtk/executeDef push
+  // lines like "Slime perde 5 PV". Here draw the last line of the log
+  // instead of building the message from enemies.front().
   if (!enemies.empty()) {
     ui.panel(252, 84, 456, 48, 3);
     std::string msg = enemies.front().getName() + " aparece!";

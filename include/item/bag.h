@@ -9,6 +9,7 @@ private:
   unsigned int capacity;
   std::vector<ItemStack> items;
   friend class ShopRoom;
+  friend class Item;
 
 public:
   Bag();

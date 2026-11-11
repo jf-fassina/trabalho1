@@ -12,6 +12,10 @@ Main::Main()
 
 void Main::main(int argc, char** argv) {
   // TODO: parse args, set up game / save_manager / loader
+  // Args are parsed below and save_manager/loader are built in the
+  // constructor. Left: move the parsing into a private method
+  // (Main::parseArgs) with the flags as fields, and have --demo use the
+  // real maps (Loader::loadGameMap) instead of loadDemoGame().
   const char* screenshot = nullptr;
   bool demo = false, title = false, open_settings = false, bag = false,
        battle = false;

@@ -20,6 +20,7 @@ public:
   StatusTable applyMult(const StatusTable& status_table) const;
   static unsigned int getCurrentID();
   unsigned int getId() const;
+  void setId(unsigned int id_race);
   const std::string& getName() const;
   void setName(const std::string& name);
   const std::string& getDesc() const;
