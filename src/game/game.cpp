@@ -20,10 +20,8 @@ void Game::update(float dt) {
 
 void Game::movePlayer(int dx, int dy) {
   // TODO: check collision (Tile::isWalkable, NPCs) before moving
-  // 1. nx = x + dx, ny = y + dy.
   // 2. current room: Game must know it (Position has id_map but no room
-  //    id; add one). Out of bounds or !room.getTile(nx, ny).isWalkable()
-  //    -> return.
+  //    id; add one)
   // 3. an alive NPC standing on (nx, ny) -> return.
   // 4. diagonal step: also block when both side cells are solid (no
   //    cutting corners).
@@ -31,9 +29,15 @@ void Game::movePlayer(int dx, int dy) {
   //    (Room::enter) and put the player on the target door's front cell.
   // 6. HAZARD tile -> player.takeDmg(...).
   Position pos = player.getPos();
-  pos.setX(pos.getX() + dx);
-  pos.setY(pos.getY() + dy);
-  player.setPos(pos);
+  float ft_x = pos.getX() + dx, ft_y = pos.getY() + dy;
+  if (getCurrentRoom()
+          .getTile(static_cast<unsigned int>(ft_x),
+                   static_cast<unsigned int>(ft_y))
+          .isWalkable()) {
+    pos.setX(ft_x);
+    pos.setY(ft_y);
+    player.setPos(pos);
+  }
 }
 
 void Game::attack(int tx, int ty) {
