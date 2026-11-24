@@ -5,7 +5,7 @@
 
 class UIKit;
 
-// OPÇÕES: tabs ÁUDIO / VÍDEO, their rows, then VOLTAR and PADRÃO. Drawn over
+// OPÇÕES: tabs ÁUDIO / VÍDEO, their rows, then VOLTAR, PADRÃO and SAIR. Drawn over
 // the title screen or the paused game.
 class SettingsScreen : public Screen {
 private:
@@ -16,7 +16,7 @@ private:
 
   private:
     Kind kind;
-    int index; // tab / row / button (0 = VOLTAR, 1 = PADRÃO)
+    int index; // tab / row / button (0 = VOLTAR, 1 = PADRÃO, 2 = SAIR)
     int dir;   // ROW: -1 left half of the value, +1 right half, 0 label
 
   public:
@@ -28,7 +28,7 @@ private:
 
   bool over_title; // opened from the title screen
   int tab = 0;
-  int selected = 0; // row in the tab, then VOLTAR and PADRÃO
+  int selected = 0; // row in the tab, then VOLTAR, PADRÃO, SAIR
 
   Hit hit(UIKit& ui, float x, float y) const;
   void close();

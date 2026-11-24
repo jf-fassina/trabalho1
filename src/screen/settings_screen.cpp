@@ -39,12 +39,16 @@ SettingsScreen::Hit SettingsScreen::hit(UIKit& ui, float x, float y) const {
   // buttons
   const int w0 = ui.buttonWidth("VOLTAR");
   const int w1 = ui.buttonWidth("PADRÃO");
+  const int w2 = ui.buttonWidth("SAIR");
   const int x1 = 72 + w0 + 18 + 6;
+  const int x2 = x1 + w1 + 18 + 6;
   if (y >= 468 && y < 468 + UIKit::BUTTON_H) {
     if (x >= 72 && x < 72 + w0)
       return Hit(Hit::BUTTON, 0);
     if (x >= x1 && x < x1 + w1)
       return Hit(Hit::BUTTON, 1);
+    if (x >= x2 && x < x2 + w2)
+      return Hit(Hit::BUTTON, 2);
   }
   return Hit();
 }
@@ -52,7 +56,7 @@ SettingsScreen::Hit SettingsScreen::hit(UIKit& ui, float x, float y) const {
 void SettingsScreen::handleInput(const Input& input) {
   Settings& settings = manager.getSettings();
   const int rows = Settings::rowCount(tab);
-  const int items = rows + 2; // rows, VOLTAR, PADRÃO
+  const int items = rows + 3; // rows, VOLTAR, PADRÃO, SAIR
   bool confirm = input.isConfirm();
   int dir = input.horizontal();
   bool tab_prev = input.isTabPrev(), tab_next = input.isTabNext();
@@ -102,8 +106,12 @@ void SettingsScreen::handleInput(const Input& input) {
   } else if (confirm && selected == rows) {
     close();
     return;
-  } else if (confirm) {
+  } else if (confirm && selected == rows + 1) {
     settings.reset();
+  } else if (confirm) {
+    settings.save(Settings::PATH);
+    manager.requestQuit();
+    return;
   } else {
     return;
   }
@@ -199,8 +207,10 @@ void SettingsScreen::render(Renderer& renderer) {
   // buttons
   const int n = static_cast<int>(rows.size());
   ui.button(72, 468, "VOLTAR", this->selected == n);
-  ui.button(72 + ui.buttonWidth("VOLTAR") + 18 + 6, 468, "PADRÃO",
-            this->selected == n + 1);
+  const int bx1 = 72 + ui.buttonWidth("VOLTAR") + 18 + 6;
+  ui.button(bx1, 468, "PADRÃO", this->selected == n + 1);
+  ui.button(bx1 + ui.buttonWidth("PADRÃO") + 18 + 6, 468, "SAIR",
+            this->selected == n + 2);
 
   const std::string hint = "SETAS ITEM E AJUSTE · Q/E ABA · X VOLTAR";
   ui.text(Font::Desc, hint,
