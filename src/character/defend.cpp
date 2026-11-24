@@ -1,15 +1,18 @@
 #include <character/character.h>
 #include <character/defend.h>
 
-unsigned int Defend::getCurrentID() { return current_id++; }
-unsigned int Defend::getID() const { return this->id_def; }
-
-Defend::Defend()
-    : deduction(0), duration(0), mp_cost(0), id_def(getCurrentID()), name("") {}
+Defend::Defend() : Move(), deduction(0), duration(0) {}
 Defend::Defend(unsigned int ded, unsigned int dur, unsigned int mp,
                const std::string& nm)
-    : deduction(ded), duration(dur), mp_cost(mp), id_def(getCurrentID()),
-      name(nm) {}
+    : Move(nm, mp), deduction(ded), duration(dur) {}
+
+void Defend::execute(Character& user, Character&) const {
+  // TODO: give user an active defense (deduction, turns left = duration):
+  //    Character needs a field for it; takeDmg subtracts the deduction
+  //    while it lasts, Battle::nextTurn counts it down.
+  if (!user.spendMP(this->getMpCost()))
+    return;
+}
 
 unsigned int Defend::getDeduction() const { return this->deduction; }
 void Defend::setDeduction(unsigned int deduction) {
@@ -17,7 +20,3 @@ void Defend::setDeduction(unsigned int deduction) {
 }
 unsigned int Defend::getDuration() const { return this->duration; }
 void Defend::setDuration(unsigned int duration) { this->duration = duration; }
-unsigned int Defend::getMpCost() const { return this->mp_cost; }
-void Defend::setMpCost(unsigned int mp_cost) { this->mp_cost = mp_cost; }
-const std::string& Defend::getName() const { return this->name; }
-void Defend::setName(const std::string& name) { this->name = name; }

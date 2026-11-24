@@ -1,9 +1,8 @@
 #ifndef _BATTLE_H
 #define _BATTLE_H
 
-#include <character/attack.h>
 #include <character/character.h>
-#include <character/defend.h>
+#include <character/moves.h>
 #include <character/npc.h>
 #include <character/player.h>
 #include <reused.h>
@@ -24,20 +23,21 @@ private:
   Player player;
   std::vector<NPC> enemies;
   std::vector<Character*> turn_order;
+  std::pair<Move*, Character*> mv_tgt{nullptr, nullptr};
   unsigned int current_turn = 0;
 
 public:
+  Battle() = default;
   void start();
   void nextTurn();
-  void executeAtk(const Attack& atk, Character& user, Character& target);
-  void executeDef(const Defend& def, Character& user);
+  void executeMove(Move& move, Character& user, Character& target);
   bool isOver() const;
   void calculateRewards();
-  const Player &getPlayer() const;
-  void setPlayer(const Player &player);
-  const std::vector<NPC> &getEnemies() const;
-  void setEnemies(const std::vector<NPC> &enemies);
-  const std::vector<Character*> &getTurnOrder() const;
+  const Player& getPlayer() const;
+  void setPlayer(const Player& player);
+  const std::vector<NPC>& getEnemies() const;
+  void setEnemies(const std::vector<NPC>& enemies);
+  const std::vector<Character*>& getTurnOrder() const;
   unsigned int getCurrentTurn() const;
 };
 #endif

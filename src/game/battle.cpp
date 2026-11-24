@@ -1,3 +1,4 @@
+#include "character/moves.h"
 #include "character/status_table.h"
 #include <algorithm>
 #include <cstdlib>
@@ -45,29 +46,18 @@ void Battle::nextTurn() {
   // picked by Game::update, not here.
 }
 
-void Battle::executeAtk(const Attack& atk, Character& user, Character& target) {
-  // TODO: delegate to atk.execute(user, target)
-  // Attack has no execute() yet: add Attack::execute(Character& user,
-  // Character& target) holding this body and call it here.
-  // Damage should use stats, e.g. max(1, dmg + user atk - target def).
-  // When the target reaches 0 HP ("matou o alvo"): if it is an NPC,
+void Battle::executeMove(Move& move, Character& user, Character& target) {
+  // Polymorphic: Attack deals damage, Defend guards the user (target unused).
+  // TODO: when the target reaches 0 HP ("matou o alvo"): if it is an NPC,
   // setAlive(false).
-  if (!user.spendMP(atk.getMpCost()))
-    return;
-
-  target.takeDmg(atk.getDmg());
+  move.execute(user, target);
   if (target.getStatus().getHP() == 0) {
-    // matou o alvo;
+    if (NPC* npc = dynamic_cast<NPC*>(&target))
+      npc->setAlive(false);
+    else {
+      // TODO: executeMove else
+    }
   }
-}
-
-void Battle::executeDef(const Defend& def, Character& user) {
-  // TODO: delegate to def.execute(user)
-  // Add Defend::execute(Character& user) and call it here:
-  // 1. if (!user.spendMP(def.getMpCost())) return;
-  // 2. give user an active defense (deduction, turns left = duration):
-  //    Character needs a field for it; takeDmg subtracts the deduction
-  //    while it lasts, nextTurn counts it down.
 }
 
 bool Battle::isOver() const {

@@ -86,8 +86,8 @@ void Game::battleCommand(BattleCommand command) {
   // TODO: act on the command (attack/defend via Battle, item/skill pickers,
   // flee roll), then battle.nextTurn()
   // switch (command):
-  //   CMD_ATTACK: battle.executeAtk(player's chosen attack, player, target).
-  //   CMD_DEFEND: battle.executeDef(player's chosen defense, player).
+  //   CMD_ATTACK: battle.executeMove(player's chosen attack, player, target).
+  //   CMD_DEFEND: battle.executeMove(player's chosen defense, player, player).
   //   CMD_ITEM / CMD_SKILL: the screen opens a picker, then calls back.
   //   CMD_FLEE:   roll with Random::rng() (chance from spe/lck); success ->
   //               end the battle without rewards. Never against a BOSS.
