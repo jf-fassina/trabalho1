@@ -1,19 +1,46 @@
 #include "character/status_table.h"
+#include <algorithm>
+#include <cstdlib>
 #include <game/battle.h>
 
 void Battle::start() {
-  // TODO: build turn_order from player + enemies (sorted by speed, FR-13)
-  // turn_order.clear(); push &player, then &e for each e in enemies;
-  // std::stable_sort by getStatus().getSpe(), highest first (player first
-  // on ties); current_turn = 0.
-  // The pointers point into this->enemies: never resize it after start().
+  this->turn_order.clear();
+  this->turn_order.push_back(&player);
+  for (auto& e : this->enemies)
+    this->turn_order.push_back(&e);
+
+  std::stable_sort(this->turn_order.begin(), this->turn_order.end(),
+                   [](Character* a, Character* b) {
+                     return a->getStatus().getSpe() > b->getStatus().getSpe();
+                   });
+  this->current_turn = 0;
 }
 
 void Battle::nextTurn() {
-  // TODO: advance current_turn, wrap around turn_order, skip incapacitated
-  // apply attacks and such
-  // current_turn = (current_turn + 1) % turn_order.size(); repeat while
-  // that character has 0 HP (at most turn_order.size() times). Count
+  // INFO: vou considerar neste momento que somente 1 inimigo aparecerá por vez
+  for (this->current_turn = 0; this->current_turn < this->turn_order.size();
+       this->current_turn++) {
+    Character* c = this->turn_order[this->current_turn];
+    if (c->getStatus().getHP() == 0)
+      continue;
+    // MAJOR: Make enemies pick random move to do when it is its turn
+    //    Move& rndm_move = [&](NPC& n) -> Move& { return n.getMoves(random());
+    //    };
+
+    //    NPC npc = dynamic_cast<NPC>(c)
+    //                  ? executeMove(rndm_move, npc, this->player)
+    //                  : executeMove(this->mv_tgt.first, *c, mv_tgt.second);
+
+    // executa a ação de c
+  }
+  this->current_turn = 0;
+  /* check order
+   * do the attack
+   * if npc → random attack here
+   * if player → get attack he chose
+   * see if they dead bfr atk
+   */
+
   // down active defenses (Defend duration) here. The enemy's action is
   // picked by Game::update, not here.
 }
@@ -45,7 +72,7 @@ void Battle::executeDef(const Defend& def, Character& user) {
 
 bool Battle::isOver() const {
   if (player.getStatus().getHP() == 0)
-    return false;
+    return true;
 
   for (NPC e : this->enemies)
     if (e.getStatus().getHP() > 0)
