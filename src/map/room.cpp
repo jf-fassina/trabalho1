@@ -2,10 +2,9 @@
 #include <map/room.h>
 
 const Tile& Room::getTile(unsigned int x, unsigned int y) const {
-  // TODO: return tiles[y * width + x] (bounds checked)
-  // Bug: no return statement -> crash (SIGILL) when called.
-  // if (x >= width || y >= height) throw std::out_of_range("tile");
-  // return tiles[y * width + x];
+  if (x >= width || y >= height)
+    throw std::out_of_range("Room::getTile: outside the room");
+  return tiles[y * width + x];
 }
 
 void Room::enter(Game& game) {
@@ -28,8 +27,10 @@ const std::string& Room::getCategory() const { return this->category; }
 void Room::setCategory(const std::string& category) {
   this->category = category;
 }
-TileId Room::getBaseFloor() const { return this->base_floor; }
-void Room::setBaseFloor(TileId base_floor) { this->base_floor = base_floor; }
+const Tile& Room::getBaseFloor() const { return this->base_floor; }
+void Room::setBaseFloor(const Tile& base_floor) {
+  this->base_floor = base_floor;
+}
 const std::vector<MapObject>& Room::getObjects() const { return this->objects; }
 void Room::setObjects(const std::vector<MapObject>& objects) {
   this->objects = objects;

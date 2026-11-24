@@ -13,7 +13,7 @@ private:
   unsigned int id_room, width, height;
   std::string name, category; // category: CHECKPOINT, CORRIDOR, NORMAL, ...
   std::vector<Tile> tiles;    // row-major, width * height
-  TileId base_floor;          // drawn under overlay tiles (props)
+  Tile base_floor;            // drawn under overlay tiles (props)
   std::vector<MapObject> objects;
   std::shared_ptr<RoomType> type; // polymorphic: SafeRoom / UnsafeRoom family
 
@@ -33,8 +33,8 @@ public:
   void setTiles(const std::vector<Tile> &tiles);
   const std::string &getCategory() const;
   void setCategory(const std::string &category);
-  TileId getBaseFloor() const;
-  void setBaseFloor(TileId base_floor);
+  const Tile &getBaseFloor() const;
+  void setBaseFloor(const Tile &base_floor);
   const std::vector<MapObject> &getObjects() const;
   void setObjects(const std::vector<MapObject> &objects);
   const std::shared_ptr<RoomType> &getType() const;

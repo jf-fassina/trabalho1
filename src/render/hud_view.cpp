@@ -25,39 +25,31 @@ bool HudView::tileAt(const Player& player, float x, float y, int& tx,
 }
 
 void HudView::renderMap(const GameMap& game_map, const Player& player) {
-  // TODO: draw tiles from game_map.getLayout() once Loader builds real maps;
-  // until then a fixed room (wall row on top, stone floor, carpet) stands in
-  // Loader builds real maps now. Steps:
-  // 1. current room: needs the current room id (Game/Position).
-  // 2. each view cell (col, row): room x = player x + col - PLAYER_COL,
-  //    y = player y + row - PLAYER_ROW; outside the room -> leave black.
-  // 3. draw the base floor sprite, then the tile's own sprite (for an
-  //    overlay tile, isOverlay(), the floor shows under it).
-  // 4. NPCs at their positions, then the player at PLAYER_COL/PLAYER_ROW.
   ui.panel(VIEW_PANEL_X, VIEW_PANEL_Y, VIEW_PANEL_W, VIEW_PANEL_H);
   ui.fillRect(VIEW_X, VIEW_Y, VIEW_W, VIEW_H, Palette::OUTLINE);
-  const int carpet_col = PLAYER_COL;
+
+  // the room the player is in; view cells outside it stay black
+  const Position& pp = player.getPos();
+  const Room& room = game_map.getRoom(pp.getIdRoom());
+  const int px = static_cast<int>(std::lround(pp.getX()));
+  const int py = static_cast<int>(std::lround(pp.getY()));
   for (int row = 0; row < VIEW_ROWS; ++row) {
     for (int col = 0; col < VIEW_COLS; ++col) {
-      const char* tile = "sprites/tiles/floor_stone.png";
-      if (row == 0) {
-        tile = "sprites/tiles/wall_stone_face.png";
-        if (col % 6 == 3)
-          tile = "sprites/tiles/wall_stone_torch.png";
-        if (col == carpet_col)
-          tile = "sprites/tiles/door_wood_bottom.png";
-      } else if (col == carpet_col) {
-        tile = "sprites/tiles/floor_rug.png";
-      }
-      ui.blit(tile, VIEW_X + col * TILE_PX, VIEW_Y + row * TILE_PX, TILE_PX,
-              TILE_PX);
+      int x = px + col - PLAYER_COL, y = py + row - PLAYER_ROW;
+      if (x < 0 || y < 0 || x >= static_cast<int>(room.getWidth()) ||
+          y >= static_cast<int>(room.getHeight()))
+        continue;
+      const Tile& tile = room.getTile(x, y);
+      int sx = VIEW_X + col * TILE_PX, sy = VIEW_Y + row * TILE_PX;
+      if (tile.isOverlay()) // props: the room's floor shows under them
+        ui.blit(room.getBaseFloor().getSprite(), sx, sy, TILE_PX, TILE_PX);
+      ui.blit(tile.getSprite(), sx, sy, TILE_PX, TILE_PX);
     }
   }
 
-  // NPCs are placed relative to the player's position (tile units)
-  const Position& pp = player.getPos();
+  // NPCs of this room, placed relative to the player (tile units)
   for (const NPC& npc : game_map.getNPCs()) {
-    if (!npc.isAlive())
+    if (!npc.isAlive() || npc.getPosition().getIdRoom() != room.getId())
       continue;
     int col =
         PLAYER_COL +
@@ -73,7 +65,7 @@ void HudView::renderMap(const GameMap& game_map, const Player& player) {
   renderPlayer();
 
   // location chip, bottom-left of the view
-  std::string place = UIKit::upper(game_map.getName());
+  std::string place = UIKit::upper(room.getName());
   int chip_w = ui.textWidth(Font::Desc, place) + 16;
   int chip_h = 20 + 6;
   int chip_x = VIEW_X + 8, chip_y = VIEW_Y + VIEW_H - 8 - chip_h;

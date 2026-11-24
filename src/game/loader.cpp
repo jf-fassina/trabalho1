@@ -464,7 +464,10 @@ Room Loader::loadRoom(cereal::JSONInputArchive& ar,
   room.setCategory(category);
   room.setWidth(width);
   room.setHeight(height);
-  room.setBaseFloor(toTileId(base_floor));
+  auto floor = tileset.find(toTileId(base_floor));
+  if (floor == tileset.end())
+    throw DataNotFound("tiles.json", base_floor);
+  room.setBaseFloor(floor->second);
   room.setTiles(tiles);
   room.setObjects(loadObjects(ar));
 
@@ -482,6 +485,7 @@ Room Loader::loadRoom(cereal::JSONInputArchive& ar,
     pos.setX(x);
     pos.setY(y);
     pos.setIdMap(id_map);
+    pos.setIdRoom(id);
     npc.setPosition(pos);
     npcs.push_back(npc);
   }
@@ -582,9 +586,12 @@ Game Loader::loadDemoGame() const {
   now.setHP(42);
   now.setMP(18);
   player.setStatus(now);
+  // start in map 0, room 0 (Galpão do Fogo), right below the fire
   Position pos;
-  pos.setX(5);
-  pos.setY(5);
+  pos.setIdMap(0);
+  pos.setIdRoom(0);
+  pos.setX(7);
+  pos.setY(6);
   player.setPos(pos);
 
   std::vector<ItemStack> stacks;
@@ -625,28 +632,8 @@ Game Loader::loadDemoGame() const {
   player.setBag(bag);
   game.setPlayer(player);
 
-  GameMap map;
-  map.setName("Salão · B1");
-  NPC slime;
-  slime.setName("Slime");
-  slime.setType(ENEMY);
-  Position sp;
-  sp.setX(3);
-  sp.setY(5);
-  slime.setPosition(sp);
-  slime.setAlive(true);
-  NPC merchant;
-  merchant.setType(MERCHANT);
-  merchant.setName("Mascate");
-  merchant.setDialogue(
-      {"Ia vender tudo na feira, mas pra ti faço preço de compadre.",
-       "Volta quando tiver uns pila, tchê!"});
-  Position mp;
-  mp.setX(6);
-  mp.setY(4);
-  merchant.setPosition(mp);
-  merchant.setAlive(true);
-  map.setNPCs({slime, merchant});
+  GameMap map = loadGameMap(0);
+  game.setBaseMap(map);
   game.setCurrentMap(map);
   return game;
 }

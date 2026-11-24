@@ -18,6 +18,8 @@ private:
 public:
   void addNPC(const NPC& npc);
   void rmNPC(const NPC& npc);
+  // the room with this id, in any area; throws std::out_of_range
+  const Room& getRoom(unsigned int id_room) const;
 
   unsigned int getId() const;
   void setId(unsigned int id_map);

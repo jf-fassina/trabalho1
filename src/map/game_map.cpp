@@ -9,6 +9,14 @@ void GameMap::rmNPC(const NPC& npc) {
              this->npcs.end());
 }
 
+const Room& GameMap::getRoom(unsigned int id_room) const {
+  for (const Area& area : this->layout.getAreas())
+    for (const Room& room : area.getRooms())
+      if (room.getId() == id_room)
+        return room;
+  throw std::out_of_range("GameMap::getRoom: room id not found");
+}
+
 unsigned int GameMap::getId() const { return this->id_map; }
 void GameMap::setId(unsigned int id_map) { this->id_map = id_map; }
 unsigned int GameMap::getLvl() const { return this->lvl; }

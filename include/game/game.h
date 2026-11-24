@@ -21,6 +21,8 @@ private:
   Dialogue dialogue; // open while game_state == DIALOGUE
 
 public:
+  Game();
+
   void update(float dt);
   void changeMap(unsigned int id_map);
   void startBattle(const std::vector<NPC>& enemies);
@@ -54,5 +56,6 @@ public:
   void setBattle(const Battle &battle);
   GameState getState() const;
   void setState(GameState game_state);
+  const Room& getCurrentRoom() const;
 };
 #endif
