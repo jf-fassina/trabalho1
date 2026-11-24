@@ -6,6 +6,7 @@ const Room& Game::getCurrentRoom() const {
   return current_map.getRoom(player.getPos().getIdRoom());
 }
 
+// CRITICAL: GAME cpp
 void Game::update(float dt) {
   // TODO: update according to game_state (EXPLORING / BATTLE / MENU / DIALOGUE)
   // switch (game_state):

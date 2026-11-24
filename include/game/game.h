@@ -37,23 +37,23 @@ public:
   void openDialogue(const NPC& npc);
   void advanceDialogue(); // next page, closes after the last one
   void closeDialogue();
-  const Dialogue &getDialogue() const;
+  const Dialogue& getDialogue() const;
 
   // Battle menu: the command picked on the player's turn.
   void battleCommand(BattleCommand command);
   // Bag screen: confirm on the bag stack at index (equip, unequip or use).
   void useItem(unsigned int index);
 
-  const Player &getPlayer() const;
-  void setPlayer(const Player &player);
-  const GameMap &getCurrentMap() const;
-  void setCurrentMap(const GameMap &current_map);
-  const GameMap &getBaseMap() const;
-  void setBaseMap(const GameMap &base_map);
-  const Progress &getProgress() const;
-  void setProgress(const Progress &progress);
-  const Battle &getBattle() const;
-  void setBattle(const Battle &battle);
+  const Player& getPlayer() const;
+  void setPlayer(const Player& player);
+  const GameMap& getCurrentMap() const;
+  void setCurrentMap(const GameMap& current_map);
+  const GameMap& getBaseMap() const;
+  void setBaseMap(const GameMap& base_map);
+  const Progress& getProgress() const;
+  void setProgress(const Progress& progress);
+  const Battle& getBattle() const;
+  void setBattle(const Battle& battle);
   GameState getState() const;
   void setState(GameState game_state);
   const Room& getCurrentRoom() const;

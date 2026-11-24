@@ -1,5 +1,5 @@
 #include <game/progress.h>
-
+// MAJOR: PROGRESS cpp
 void Progress::setEvent(const std::string& key, bool value) {
   // TODO: events[key] = value
   // this->events[key] = value;
@@ -17,8 +17,6 @@ void Progress::setVariable(const std::string& key, int value) {
   // this->variables[key] = value;
 }
 
-// NOTE: progress.h declares this with `std::String` (typo, should be
-// `std::string`); the definition below uses the correct type, so fix the
 // header too. Also progress.h needs <map> (reused.h does not include it).
 int Progress::getVariable(const std::string& key) const {
   // TODO: look up key in variables
@@ -27,5 +25,9 @@ int Progress::getVariable(const std::string& key) const {
   return 0;
 }
 
-const std::map<std::string, bool> &Progress::getEvents() const { return this->events; }
-const std::map<std::string, int> &Progress::getVariables() const { return this->variables; }
+const std::map<std::string, bool>& Progress::getEvents() const {
+  return this->events;
+}
+const std::map<std::string, int>& Progress::getVariables() const {
+  return this->variables;
+}

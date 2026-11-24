@@ -3,6 +3,7 @@
 #include <random.h>
 
 // optionoal faz com qeu talvez volte um item!
+// FEAT: Show at README.md
 std::optional<Item> LootTable::drop(const StatusTable& st) const {
   if (items.empty())
     return std::nullopt;

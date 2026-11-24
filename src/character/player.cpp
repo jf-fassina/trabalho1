@@ -2,9 +2,9 @@
 #include <character/player.h>
 
 unsigned int Player::getRequiredXP() const {
-  // ðeveria estar definido em outro lugar mas chefe is chefe ne pae
+  // deveria estar definido em outro lugar mas chefe is chefe ne pae
   const int magic_mult = 220;
-  // o numero eu tirei de revelaçoes feitas pelo demogorgon
+  // INFO: o numero eu tirei de revelaçoes feitas pelo demogorgon
   // apos rasgar o veu da realidade e adentrar o plano transcendental
 
   //                          k      *   lvl     *       ln(lvl + 1);
@@ -22,7 +22,7 @@ void Player::gainXP(unsigned int amount) {
 
 bool Player::equip(const Item& item) {
   EquipSlot slot = item.getEquipSlot();
-
+  // CRITICAL: Equip
   if ((slot & (RIGHT_HAND | LEFT_HAND)) == (RIGHT_HAND | LEFT_HAND)) {
     // TODO: both hands
     // Two-handed weapon: unequip what is in RIGHT_HAND and in LEFT_HAND
