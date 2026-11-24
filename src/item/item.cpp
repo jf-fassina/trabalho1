@@ -1,18 +1,17 @@
-#include "item/bag.h"
 #include <character/character.h>
+#include <item/bag.h>
 #include <item/item.h>
 
 unsigned int Item::getItemStackLim() const { return this->stack_lim; }
 
-void Item::use(Character& target) {
+void Item::use(Character& target, Item& item, Bag& bag) {
   // TODO: consumables are depleted on use (BR-13); apply item effect to target.
   // Item::use only applies the effect:
   //   target.heal(status.getHP()); target.restoreMP(status.getMP());
   //   (other stats: temporary buff, needs a timed field on Character).
   // Depleting is the bag's job: the caller (Game::useItem) does
   // bag.rm(item, 1). Gear (equip slot != BAG) is not used: return.
-  Bag::rm(item, 1);
-  
+  bag.rm(item, 1);
 }
 
 unsigned int Item::getId() const { return this->id_item; }

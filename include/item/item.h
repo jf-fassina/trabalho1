@@ -5,6 +5,7 @@
 #include <reused.h>
 
 class Character; // Item::use takes it by reference only
+class Bag;
 
 enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY };
 
@@ -29,18 +30,18 @@ private:
 
 public:
   unsigned int getItemStackLim() const;
-  void use(Character& target);
+  void use(Character& target, Item& item, Bag& bag);
 
   unsigned int getId() const;
   void setId(unsigned int id_item);
   unsigned int getPrice() const;
   void setPrice(unsigned int price);
-  const std::string &getName() const;
-  void setName(const std::string &name);
-  const std::string &getDesc() const;
-  void setDesc(const std::string &desc);
-  const StatusTable &getStatus() const;
-  void setStatus(const StatusTable &status);
+  const std::string& getName() const;
+  void setName(const std::string& name);
+  const std::string& getDesc() const;
+  void setDesc(const std::string& desc);
+  const StatusTable& getStatus() const;
+  void setStatus(const StatusTable& status);
   Rarity getRarity() const;
   void setRarity(Rarity rarity);
   EquipSlot getEquipSlot() const;
