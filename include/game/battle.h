@@ -1,3 +1,4 @@
+// WIP: enemy moves, rewards
 #ifndef _BATTLE_H
 #define _BATTLE_H
 

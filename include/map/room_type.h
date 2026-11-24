@@ -1,3 +1,4 @@
+// DONE:
 #ifndef _ROOM_TYPE_H
 #define _ROOM_TYPE_H
 

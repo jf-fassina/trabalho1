@@ -1,3 +1,4 @@
+// REFAC: getArea returns a copy
 #include <map/layout.h>
 
 Area Layout::getArea(unsigned int id_area) const {

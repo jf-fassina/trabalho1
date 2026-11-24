@@ -1,3 +1,4 @@
+// WIP: active defense field
 #ifndef _CHARACTER_H
 #define _CHARACTER_H
 

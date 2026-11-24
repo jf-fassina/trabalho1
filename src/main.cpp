@@ -1,3 +1,4 @@
+// REFAC: move argument parsing to Main::parseArgs
 #include <main.h>
 #include <save/json_serializer.h>
 #include <screen/battle_screen.h>

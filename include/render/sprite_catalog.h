@@ -1,3 +1,4 @@
+// DONE:
 #ifndef _SPRITE_CATALOG_H
 #define _SPRITE_CATALOG_H
 

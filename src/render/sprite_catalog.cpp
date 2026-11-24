@@ -1,3 +1,4 @@
+// DONE:
 #include <render/sprite_catalog.h>
 
 const char* SpriteCatalog::npc(NPCType type) {

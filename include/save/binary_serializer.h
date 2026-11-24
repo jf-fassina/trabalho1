@@ -1,3 +1,4 @@
+// DONE:
 #ifndef _SERIALIZER_BINARY_H
 #define _SERIALIZER_BINARY_H
 

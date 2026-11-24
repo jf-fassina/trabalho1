@@ -1,3 +1,4 @@
+// DONE:
 #include <map/game_map.h>
 
 void GameMap::addNPC(const NPC& npc) { this->npcs.push_back(npc); }

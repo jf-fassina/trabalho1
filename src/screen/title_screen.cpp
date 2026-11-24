@@ -1,3 +1,4 @@
+// WIP: real new game
 #include <render/renderer.h>
 #include <render/sprite_catalog.h>
 #include <screen/explore_screen.h>

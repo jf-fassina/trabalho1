@@ -1,3 +1,4 @@
+// WIP: onEnter, onInteract, save
 #include "save/save_manager.h"
 #include <map/checkpoint_room.h>
 

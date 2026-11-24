@@ -1,3 +1,4 @@
+// WIP: events and variables are not stored
 #include <game/progress.h>
 // MAJOR: PROGRESS cpp
 void Progress::setEvent(const std::string& key, bool value) {

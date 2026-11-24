@@ -1,3 +1,4 @@
+// REFAC: getArea returns a copy
 #ifndef _LAYOUT_H
 #define _LAYOUT_H
 

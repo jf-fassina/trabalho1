@@ -1,3 +1,4 @@
+// REFAC: loadDemoGame is hand-built
 #ifndef _LOADER_H
 #define _LOADER_H
 

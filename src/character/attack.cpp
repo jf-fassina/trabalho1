@@ -1,3 +1,4 @@
+// REFAC: damage formula, unsigned subtraction
 #include <algorithm>
 #include <character/attack.h>
 #include <character/character.h>

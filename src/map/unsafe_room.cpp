@@ -1,3 +1,4 @@
+// WIP: rollEncounter
 #include <game/game.h>
 #include <map/unsafe_room.h>
 

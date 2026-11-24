@@ -1,3 +1,4 @@
+// REFAC: outdated NOTE
 #include <cereal/archives/json.hpp>
 #include <save/json_serializer.h>
 #include <save/save_archive.h>

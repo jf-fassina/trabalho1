@@ -1,3 +1,4 @@
+// DONE:
 #include "character/status_table.h"
 #include <item/loot_table.h>
 #include <random.h>

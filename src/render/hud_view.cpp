@@ -1,3 +1,4 @@
+// WIP: real minimap, hotbar
 #include <render/hud_view.h>
 #include <render/sprite_catalog.h>
 

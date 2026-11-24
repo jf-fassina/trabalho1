@@ -1,3 +1,4 @@
+// REFAC: loadDemoGame is hand-built
 #include <game/loader.h>
 
 #include <cereal/archives/json.hpp>

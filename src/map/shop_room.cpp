@@ -1,3 +1,4 @@
+// WIP: onEnter
 #include <map/shop_room.h>
 
 void ShopRoom::onEnter(Game& game) {

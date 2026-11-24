@@ -1,3 +1,4 @@
+// WIP: per-item icons
 #include <render/renderer.h>
 #include <render/sprite_catalog.h>
 #include <screen/inventory_screen.h>

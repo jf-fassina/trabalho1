@@ -1,3 +1,4 @@
+// REFAC: outdated NOTE
 #include <cereal/archives/binary.hpp>
 #include <save/binary_serializer.h>
 #include <save/save_archive.h>

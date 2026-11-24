@@ -1,3 +1,4 @@
+// WIP: states and flags for shop and save screens
 #ifndef _GAME_H
 #define _GAME_H
 

@@ -1,3 +1,4 @@
+// WIP: save needs a SaveManager
 #ifndef _ROOM_CHECKPOINT_H
 #define _ROOM_CHECKPOINT_H
 

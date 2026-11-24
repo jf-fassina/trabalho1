@@ -1,3 +1,4 @@
+// WIP: apply the item effect
 #include <character/character.h>
 #include <item/bag.h>
 #include <item/item.h>

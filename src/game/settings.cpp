@@ -1,3 +1,4 @@
+// REFAC: free functions into the class
 #include <game/settings.h>
 
 namespace {

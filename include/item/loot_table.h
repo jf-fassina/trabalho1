@@ -1,3 +1,4 @@
+// DONE:
 #ifndef _LOOT_TABLE_H
 #define _LOOT_TABLE_H
 

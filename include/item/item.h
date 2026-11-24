@@ -1,3 +1,4 @@
+// REFAC: use() takes itself as a parameter
 #ifndef _ITEM_H
 #define _ITEM_H
 

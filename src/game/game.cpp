@@ -1,3 +1,4 @@
+// WIP: collision, interactions, battle flow, map change
 #include <game/game.h>
 
 Game::Game() {}

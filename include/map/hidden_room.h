@@ -1,3 +1,4 @@
+// DONE:
 #ifndef _ROOM_HIDDEN_H
 #define _ROOM_HIDDEN_H
 

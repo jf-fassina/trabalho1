@@ -1,3 +1,4 @@
+// DONE:
 #include <map/map_object.h>
 
 bool MapObject::isLink() const { return this->target_room >= 0; }

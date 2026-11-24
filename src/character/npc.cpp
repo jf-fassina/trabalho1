@@ -1,3 +1,4 @@
+// WIP: quest, shop and battle interactions
 #include <character/npc.h>
 #include <game/game.h>
 

@@ -1,3 +1,4 @@
+// WIP: battle log
 #include <render/renderer.h>
 #include <render/sprite_catalog.h>
 #include <screen/battle_screen.h>

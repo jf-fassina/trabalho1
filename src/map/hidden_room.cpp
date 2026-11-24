@@ -1,3 +1,4 @@
+// WIP: onEnter
 #include <map/hidden_room.h>
 
 void HiddenRoom::onEnter(Game& game) {

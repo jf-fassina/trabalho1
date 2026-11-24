@@ -1,3 +1,4 @@
+// DONE:
 #include <character/character.h>
 
 void Character::calculateStatus() {
