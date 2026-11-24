@@ -1,75 +1,77 @@
 TODO:
-operator== para item
+Somente após a finalização do Trabalho{
+reformatar o código....
+adicionar operators += -= == etc.
+rever necessidade de classes, mecânicas
+Refazer todo o audiovisual, mudar estilo do jogo
+Somente após a finalização do Trabalho...
+Quebrar POO para certos casos
+}
 
 == TODOs in code ==
 
-src/character/character.cpp:24: throw unsuficient MP exception
+src/character/defend.cpp:10: give user an active defense (deduction, turns left = duration):
 
 src/character/npc.cpp:8: talk or give quest
-src/character/npc.cpp:12: open shop
-src/character/npc.cpp:16: start Battle
-src/character/npc.cpp:19: start Boss battle
-src/character/npc.cpp:22: do nothing?
+src/character/npc.cpp:15: open shop
+src/character/npc.cpp:23: start Battle
+src/character/npc.cpp:27: start Boss battle
+src/character/npc.cpp:32: do nothing?
 
-src/character/player.cpp:24: both hands
-src/character/player.cpp:26: right hand
-src/character/player.cpp:28: left hand
-src/character/player.cpp:30: helmet
-src/character/player.cpp:32: chestplate
-src/character/player.cpp:34: leggings
-src/character/player.cpp:36: boots
-src/character/player.cpp:38: accessory
-src/character/player.cpp:40: bag
+src/character/player.cpp:27: both hands
+src/character/player.cpp:34: right hand
+src/character/player.cpp:38: left hand
+src/character/player.cpp:42: helmet
+src/character/player.cpp:45: chestplate
+src/character/player.cpp:48: leggings
+src/character/player.cpp:51: boots
+src/character/player.cpp:54: accessory
+src/character/player.cpp:57: bag
 
-src/game/battle.cpp:5: build turn_order from player + enemies (sorted by speed, FR-13)
-src/game/battle.cpp:9: advance current_turn, wrap around turn_order, skip incapacitated
-src/game/battle.cpp:14: delegate to atk.execute(user, target)
-src/game/battle.cpp:25: delegate to def.execute(user)
-src/game/battle.cpp:37: sum NPC xpReward -> player.gainXP, roll each enemy's LootTable
+src/game/battle.cpp:50: when the target reaches 0 HP ("matou o alvo"): if it is an NPC,
+src/game/battle.cpp:74: sum NPC xpReward -> player.gainXP, roll each enemy's LootTable
 
 src/game/game.cpp:4: update according to game_state (EXPLORING / BATTLE / MENU / DIALOGUE)
-src/game/game.cpp:8: check collision (Tile::isWalkable, NPCs) before moving
-src/game/game.cpp:16: attack whatever is on tile (tx, ty)
-src/game/game.cpp:20: interact with whatever is on tile (tx, ty)
-src/game/game.cpp:30: only reach NPCs next to the player
-src/game/game.cpp:55: act on the command (attack/defend via Battle, item/skill pickers,
-src/game/game.cpp:60: equip/unequip gear or use a consumable (Item::use) from the bag
-src/game/game.cpp:66: load the map through Loader and replace current_map
-src/game/game.cpp:70: create the Battle, set game_state = BATTLE
-src/game/game.cpp:79: battle.calculateRewards(), set game_state = EXPLORING
+src/game/game.cpp:14: check collision (Tile::isWalkable, NPCs) before moving
+src/game/game.cpp:37: attack whatever is on tile (tx, ty)
+src/game/game.cpp:47: interact with whatever is on tile (tx, ty)
+src/game/game.cpp:63: only reach NPCs next to the player
+src/game/game.cpp:91: act on the command (attack/defend via Battle, item/skill pickers,
+src/game/game.cpp:106: equip/unequip gear or use a consumable (Item::use) from the bag
+src/game/game.cpp:118: load the map through Loader and replace current_map
+src/game/game.cpp:127: create the Battle, set game_state = BATTLE
+src/game/game.cpp:138: battle.calculateRewards(), set game_state = EXPLORING
 
 src/game/progress.cpp:4: events[key] = value
-src/game/progress.cpp:8: look up key in events
-src/game/progress.cpp:13: variables[key] = value
-src/game/progress.cpp:20: look up key in variables
+src/game/progress.cpp:9: look up key in events
+src/game/progress.cpp:16: variables[key] = value
+src/game/progress.cpp:24: look up key in variables
 
-src/item/item.cpp:7: consumables are depleted on use (BR-13); apply item effect to target.
+src/item/item.cpp:8: consumables are depleted on use (BR-13); apply item effect to target.
 
 src/main.cpp:14: parse args, set up game / save_manager / loader
 
 src/map/boss_room.cpp:4: boss entry (start the boss battle if not defeated)
 
 src/map/checkpoint_room.cpp:10: checkpoint entry (no auto-save, saving happens on interact)
-src/map/checkpoint_room.cpp:14: open slot picker (SaveManager::listSlots), then save(game, slot)
-src/map/checkpoint_room.cpp:18: trigger a save (only allowed in checkpoints, FR-20)
+src/map/checkpoint_room.cpp:17: open slot picker (SaveManager::listSlots), then save(game, slot)
+src/map/checkpoint_room.cpp:27: trigger a save (only allowed in checkpoints, FR-20)
 
 src/map/hidden_room.cpp:4: hidden room entry (reveal on discovery)
 
 src/map/normal_room.cpp:5: pick enemies from enemy_pool
 
-src/map/room.cpp:5: return tiles[y * width + x] (bounds checked)
-src/map/room.cpp:9: delegate to type.onEnter(game)
+src/map/room.cpp:11: delegate to type.onEnter(game)
 
 src/map/safe_room.cpp:5: safe room entry (no encounters)
 
 src/map/shop_room.cpp:4: shop entry (open the shop menu)
 
 src/map/unsafe_room.cpp:7: random roll against encounter_rate
-src/map/unsafe_room.cpp:12: if rollEncounter() -> game.startBattle(...)
+src/map/unsafe_room.cpp:16: if rollEncounter() -> game.startBattle(...)
 
-src/render/hud_view.cpp:28: draw tiles from game_map.getLayout() once Loader builds real maps;
-src/render/hud_view.cpp:182: draw the real explored rooms; this is the kit's sample minimap
-src/render/hud_view.cpp:194: bind items/skills to the hotbar; slots are empty until then
+src/render/hud_view.cpp:181: draw the real explored rooms; this is the kit's sample minimap
+src/render/hud_view.cpp:197: bind items/skills to the hotbar; slots are empty until then
 
 src/screen/battle_screen.cpp:113: show the battle log once Battle keeps one
 
