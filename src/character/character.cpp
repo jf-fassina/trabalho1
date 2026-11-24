@@ -16,17 +16,11 @@ void Character::heal(unsigned int amount) {
 };
 
 bool Character::spendMP(unsigned int amount) {
-  if (unsigned int mp_atual = this->status.getMP(); mp_atual - amount >= 0) {
-    status.setMP(mp_atual >= amount);
+  if (signed int mp_atual = this->status.getMP();
+      mp_atual - static_cast<int>(amount) >= 0) {
+    status.setMP(mp_atual - static_cast<int>(amount));
     return true;
   }
-
-  // TODO:throw unsuficient MP exception
-  // Bug first: mp_atual - amount is unsigned, so it is never < 0; the check
-  // always passes and MP wraps around. Compare mp_atual >= amount instead.
-  // Then, when MP is short: throw NotEnoughMp (exception/rpg_exception.h)
-  // instead of returning false, or keep the bool and let the caller throw.
-  // Pick one; Battle::executeAtk/executeDef must match it.
   return false;
 }
 
@@ -67,3 +61,4 @@ const MoveSet& Character::getMoves() const { return this->moves; }
 void Character::setMoves(const MoveSet& moves) { this->moves = moves; }
 
 Character::~Character() = default;
+
