@@ -1,5 +1,7 @@
 # Gaúcho PG - RPG Top-Down
 
+**Repositório:** https://github.com/jf-fassina/trabalho1
+
 ![Tela do jogo](docs/showcase/screen_hud.png)
 
 ---
